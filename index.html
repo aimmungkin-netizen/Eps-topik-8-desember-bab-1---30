@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174b36">
+<title>EPS-TOPIK Learning</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f1;
+  color: #24352c;
+}
+
+header {
+  background: #174b36;
+  color: white;
+  padding: 25px 20px 30px;
+  border-radius: 0 0 25px 25px;
+}
+
+header small {
+  color: #c8ddcf;
+  letter-spacing: 2px;
+}
+
+header h1 {
+  margin-top: 15px;
+  font-size: 27px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #d8e6dc;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.progress-box {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: -5px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.progress-bar {
+  background: #e5eae5;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #258052;
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 19px;
+}
+
+.chapter {
+  background: white;
+  padding: 16px;
+  border-radius: 13px;
+  margin-bottom: 11px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #e9ede8;
+}
+
+.chapter-number {
+  width: 43px;
+  height: 43px;
+  background: #e8f1e9;
+  color: #205c3d;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.chapter-info {
+  flex: 1;
+}
+
+.chapter-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.chapter-info p {
+  font-size: 12px;
+  color: #87918a;
+}
+
+.chapter button {
+  border: none;
+  background: #174b36;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.chapter.done .chapter-number {
+  background: #d8eddf;
+}
+
+.chapter.done button {
+  background: #278252;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.menu-item {
+  background: white;
+  border-radius: 13px;
+  padding: 18px 12px;
+  border: 1px solid #e9ede8;
+}
+
+.menu-item span {
+  font-size: 25px;
+}
+
+.menu-item h3 {
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+.menu-item p {
+  font-size: 11px;
+  color: #87918a;
+  margin-top: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #929b94;
+  font-size: 12px;
+  padding: 30px 10px;
+}
+
+#detail {
+  display: none;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.back {
+  background: #174b36;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  margin-top: 18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <small>PERSONAL LEARNING PLATFORM</small>
+  <h1>EPS-TOPIK Learning 🇰🇷</h1>
+  <p>Belajar bahasa Korea secara bertahap berdasarkan buku standar EPS-TOPIK.</p>
+</header>
+
+<div class="container">
+
+  <div class="progress-box">
+    <div class="progress-info">
+      <span>Progres Belajar</span>
+      <span id="progressText">0 / 30 Bab</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div id="home">
+
+    <h2 class="section-title">Menu Pembelajaran</h2>
+
+    <div class="menu">
+      <div class="menu-item">
+        <span>📚</span>
+        <h3>Materi Bab</h3>
+        <p>Belajar sesuai urutan buku</p>
+      </div>
+      <div class="menu-item">
+        <span>🔤</span>
+        <h3>Kosakata</h3>
+        <p>Belajar kata bahasa Korea</p>
+      </div>
+      <div class="menu-item">
+        <span>📝</span>
+        <h3>Latihan Soal</h3>
+        <p>Uji pemahaman materi</p>
+      </div>
+      <div class="menu-item">
+        <span>🎧</span>
+        <h3>Listening</h3>
+        <p>Latihan mendengarkan</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Daftar Materi Buku</h2>
+    <div id="chapterList"></div>
+
+  </div>
+
+  <div id="detail">
+    <h2 id="detailTitle">Bab 1</h2>
+    <p style="color:#87918a;margin-top:8px">
+      Materi pembelajaran EPS-TOPIK
+    </p>
+
+    <hr style="margin:18px 0;border:0;border-top:1px solid #eee">
+
+    <h3>📖 Materi Bab</h3>
+    <p>Materi bab ini akan disusun berdasarkan isi buku PDF EPS-TOPIK kamu.</p>
+
+    <h3 style="margin-top:20px">🔤 Kosakata</h3>
+    <p>Daftar kosakata bahasa Korea dan terjemahan bahasa Indonesia akan ditambahkan di sini.</p>
+
+    <h3 style="margin-top:20px">📝 Latihan</h3>
+    <p>Latihan soal berdasarkan materi bab akan ditambahkan di sini.</p>
+
+    <button class="back" onclick="goHome()">Kembali ke daftar bab</button>
+  </div>
+
+</div>
+
+<footer>
+  EPS-TOPIK Learning<br>
+  Belajar sedikit demi sedikit, setiap hari.
+</footer>
+
+<script>
+const chapters = Array.from(
+  {length: 30},
+  (_, i) => ({
+    id: i + 1,
+    title: `Bab ${i + 1}`
+  })
+);
+
+let completed = JSON.parse(
+  localStorage.getItem("epsCompleted") || "[]"
+);
+
+function renderChapters() {
+  const list = document.getElementById("chapterList");
+  list.innerHTML = "";
+
+  chapters.forEach(chapter => {
+    const done = completed.includes(chapter.id);
+
+    const item = document.createElement("div");
+    item.className = "chapter" + (done ? " done" : "");
+
+    item.innerHTML = `
+      <div class="chapter-number">${chapter.id}</div>
+      <div class="chapter-info">
+        <h3>${chapter.title}</h3>
+        <p>${done ? "✓ Sudah dipelajari" : "Belum dipelajari"}</p>
+      </div>
+      <button onclick="openChapter(${chapter.id})">
+        Belajar
+      </button>
+    `;
+
+    list.appendChild(item);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = completed.length;
+  const percent = (total / 30) * 100;
+
+  document.getElementById("progressText").textContent =
+    `${total} / 30 Bab`;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+}
+
+function openChapter(id) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detailTitle").textContent =
+    "Bab " + id;
+}
+
+function goHome() {
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+renderChapters();
+</script>
+
+</body>
+</html>
