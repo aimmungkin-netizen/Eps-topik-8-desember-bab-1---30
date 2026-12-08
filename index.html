@@ -3,53 +3,59 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#174b36">
 <title>EPS-TOPIK Learning</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f1;color:#24352c;font-family:Arial,sans-serif}
-header{background:#174b36;color:white;padding:25px 20px 30px;border-radius:0 0 24px 24px}
-header small{color:#c7ddce;letter-spacing:2px}
-header h1{font-size:26px;margin:13px 0 7px}
-header p{font-size:14px;color:#dce9df;line-height:1.5}
-.container{max-width:700px;margin:auto;padding:18px}
-.card{background:white;padding:17px;border-radius:15px;margin-bottom:13px;border:1px solid #e8ede7}
-.progress-info{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;margin-bottom:10px}
-.bar{height:9px;background:#e7ece7;border-radius:20px;overflow:hidden}
+body{margin:0;background:#f4f6f1;color:#26382e;font-family:Arial,sans-serif}
+header{background:#174b36;color:white;padding:25px 20px 30px;border-radius:0 0 23px 23px}
+header small{letter-spacing:2px;color:#c7ddce}
+header h1{font-size:26px;margin:14px 0 7px}
+header p{font-size:14px;line-height:1.6;color:#dce9df}
+.container{max-width:720px;margin:auto;padding:17px}
+.card{background:white;padding:17px;border-radius:15px;margin-bottom:13px;border:1px solid #e7ece6}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-bottom:10px}
+.bar{height:9px;background:#e6ebe6;border-radius:20px;overflow:hidden}
 .fill{height:100%;width:0;background:#278052;transition:.3s}
-h2.section{font-size:19px;margin:24px 0 13px}
+h2.section{font-size:19px;margin:25px 0 13px}
 .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.menu button{background:white;border:1px solid #e8ede7;border-radius:13px;padding:15px;text-align:left;color:#24352c}
-.menu b{display:block;margin-top:8px}
-.menu span{font-size:24px}
-.menu small{color:#87918a}
-.chapter{background:white;padding:14px;border-radius:13px;margin-bottom:10px;display:flex;align-items:center;gap:12px;border:1px solid #e8ede7}
-.num{width:42px;height:42px;background:#e8f1e9;color:#205c3d;border-radius:11px;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
-.chapter-info{flex:1}
+.menu button{background:white;border:1px solid #e7ece6;border-radius:13px;padding:15px;text-align:left;color:#26382e}
+.menu button span{font-size:24px}
+.menu button b{display:block;margin:9px 0 5px}
+.menu button small{color:#87918a}
+.chapter{background:white;padding:14px;border-radius:13px;margin-bottom:10px;display:flex;align-items:center;gap:12px;border:1px solid #e7ece6}
+.num{width:43px;height:43px;background:#e8f1e9;color:#205c3d;border-radius:11px;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
+.chapter-info{flex:1;min-width:0}
 .chapter-info b{font-size:14px}
 .chapter-info small{display:block;color:#87918a;margin-top:5px}
+button{cursor:pointer}
 .chapter button,.primary{background:#174b36;color:white;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
 .chapter.done .num{background:#d8eddf}
-.chapter.done button{background:#278252}
+.chapter.done button{background:#278052}
 .hidden{display:none!important}
-.back{background:#e8eee8;color:#174b36;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin-bottom:15px}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px}
+.back{background:#e8eee8;color:#174b36;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin-bottom:14px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 13px}
 .tabs button{white-space:nowrap;border:1px solid #dce5dc;background:white;color:#345443;border-radius:20px;padding:9px 13px}
 .tabs button.active{background:#174b36;color:white}
-.lesson-title{font-size:21px;margin:5px 0}
-.muted{color:#758278;font-size:13px;line-height:1.6}
-h3{font-size:16px;margin:15px 0 9px}
-p{line-height:1.65}
-.word{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ec}
+.lesson-title{font-size:22px;margin:5px 0}
+.muted{color:#78857c;font-size:13px;line-height:1.6}
+h3{font-size:16px;margin:14px 0 9px}
+p{line-height:1.65;margin:8px 0}
+.word{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #edf0ec}
 .word strong{font-size:17px}
-.word span{font-size:13px;color:#647269;text-align:right}
-.example{background:#edf4ed;border-left:4px solid #278052;padding:12px;border-radius:8px;margin:10px 0}
-.korean{font-size:20px;font-weight:bold;color:#174b36}
-.answer{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:white;border:1px solid #dce5dc;border-radius:9px;color:#26382d}
-.answer:focus,.answer:hover{border-color:#278052}
-.result{padding:13px;border-radius:9px;background:#edf4ed;margin-top:12px}
+.word span{font-size:13px;color:#647269;text-align:right;flex:1}
+.sound{border:0;background:#e9f2eb;border-radius:8px;padding:8px;color:#174b36}
+.example{background:#edf4ed;border-left:4px solid #278052;padding:12px;border-radius:8px;margin:11px 0}
+.korean{font-size:19px;font-weight:bold;color:#174b36}
+.dialog{padding:12px 0;border-bottom:1px solid #edf0ec}
+.dialog b{font-size:13px;color:#278052}
+.answer{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:white;border:1px solid #dce5dc;border-radius:9px;color:#26382e}
+.answer:has(input:checked){background:#edf4ed;border-color:#278052}
+.answer input{margin-right:7px}
+.result{padding:14px;border-radius:9px;background:#edf4ed;margin-top:13px;line-height:1.6}
 footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
+.primary:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -73,10 +79,10 @@ footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 <div id="home">
 <h2 class="section">Menu Pembelajaran</h2>
 <div class="menu">
-<button onclick="showChapterList()"><span>📚</span><b>Materi Bab</b><small>Belajar sesuai urutan buku</small></button>
-<button onclick="openLesson(1,'vocab')"><span>🔤</span><b>Kosakata</b><small>Belajar kata bahasa Korea</small></button>
+<button onclick="showChapters()"><span>📚</span><b>Materi Bab</b><small>Belajar sesuai urutan buku</small></button>
+<button onclick="openLesson(1,'vocab')"><span>🔤</span><b>Kosakata</b><small>Bahasa Korea dan Indonesia</small></button>
 <button onclick="openLesson(1,'quiz')"><span>📝</span><b>Latihan Soal</b><small>Uji pemahaman materi</small></button>
-<button onclick="openLesson(1,'dialog')"><span>💬</span><b>Percakapan</b><small>Belajar dialog Korea</small></button>
+<button onclick="openLesson(1,'dialog')"><span>💬</span><b>Percakapan</b><small>Latihan dialog Korea</small></button>
 </div>
 
 <h2 class="section">Daftar Materi Buku</h2>
@@ -84,46 +90,57 @@ footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 </div>
 
 <div id="lesson" class="hidden">
-<button class="back" onclick="goHome()">← Kembali</button>
+<button class="back" onclick="goHome()">← Kembali ke daftar bab</button>
+
 <div class="card">
-<div class="muted">CHAPTER 01</div>
-<h2 class="lesson-title">자기소개</h2>
-<div class="muted">Self Introduction · Perkenalan Diri</div>
-<p class="muted">Tujuan: mampu bertanya dan menjawab tentang negara asal serta pekerjaan seseorang.</p>
+<div class="muted" id="chapterNumber">CHAPTER 01</div>
+<h2 class="lesson-title" id="lessonTitle"></h2>
+<div class="muted" id="lessonSubtitle"></div>
+<p class="muted" id="lessonObjective"></p>
 </div>
 
 <div class="tabs" id="tabs">
-<button data-tab="overview" onclick="openLesson(1,'overview')">Materi</button>
-<button data-tab="vocab" onclick="openLesson(1,'vocab')">Kosakata</button>
-<button data-tab="grammar" onclick="openLesson(1,'grammar')">Grammar</button>
-<button data-tab="dialog" onclick="openLesson(1,'dialog')">Percakapan</button>
-<button data-tab="culture" onclick="openLesson(1,'culture')">Budaya</button>
-<button data-tab="quiz" onclick="openLesson(1,'quiz')">Kuis</button>
+<button data-tab="overview" onclick="selectTab('overview')">Materi</button>
+<button data-tab="vocab" onclick="selectTab('vocab')">Kosakata</button>
+<button data-tab="grammar" onclick="selectTab('grammar')">Grammar</button>
+<button data-tab="dialog" onclick="selectTab('dialog')">Percakapan</button>
+<button data-tab="pronunciation" onclick="selectTab('pronunciation')">Pelafalan</button>
+<button data-tab="culture" onclick="selectTab('culture')">Budaya</button>
+<button data-tab="reading" onclick="selectTab('reading')">Membaca</button>
+<button data-tab="listening" onclick="selectTab('listening')">Listening</button>
+<button data-tab="quiz" onclick="selectTab('quiz')">Kuis</button>
 </div>
 
 <div id="lessonContent"></div>
 </div>
+
 </div>
 
 <footer>EPS-TOPIK Learning · Belajar sedikit demi sedikit, setiap hari.</footer>
 
 <script>
-const chapterNames = [
-"자기소개 · Perkenalan Diri",
-"생활용품 · Barang Kebutuhan Sehari-hari"
+const chapters=[
+{id:1,title:"자기소개",sub:"Self Introduction · Perkenalan Diri",objective:"Bertanya dan menjawab tentang negara asal dan pekerjaan seseorang."},
+{id:2,title:"생활용품",sub:"Daily Necessities · Barang Kebutuhan Sehari-hari",objective:"Bertanya dan menjawab nama benda serta menggunakan kata tunjuk."}
 ];
 
-const chapters = Array.from({length:30},(_,i)=>({
-id:i+1,
-title:chapterNames[i] || "Materi Bab "+(i+1)
-}));
+const office=[
+["연필","Pensil"],["볼펜","Pulpen"],["가위","Gunting"],
+["칼","Cutter"],["시계","Jam"],["달력","Kalender"],
+["컴퓨터","Komputer"],["안경","Kacamata"],
+["휴대폰","Telepon genggam"],["계산기","Kalkulator"],["컵","Gelas"]
+];
 
-let completed=JSON.parse(localStorage.getItem("epsCompleted")||"[]");
+const daily=[
+["휴지","Tisu"],["가족사진","Foto keluarga"],["여권","Paspor"],
+["지갑","Dompet"],["열쇠","Kunci"],["가방","Tas"],
+["우산","Payung"],["화장품","Kosmetik"],
+["거울","Cermin"],["빗","Sisir"],["베개","Bantal"],["이불","Selimut"]
+];
 
 const countries=[
-["한국","Korea Selatan"],["네팔","Nepal"],
-["동티모르","Timor Leste"],["라오스","Laos"],
-["몽골","Mongolia"],["미얀마","Myanmar"],
+["한국","Korea Selatan"],["네팔","Nepal"],["동티모르","Timor Leste"],
+["라오스","Laos"],["몽골","Mongolia"],["미얀마","Myanmar"],
 ["방글라데시","Bangladesh"],["베트남","Vietnam"],
 ["스리랑카","Sri Lanka"],["우즈베키스탄","Uzbekistan"],
 ["인도네시아","Indonesia"],["중국","Tiongkok"],
@@ -133,241 +150,335 @@ const countries=[
 ];
 
 const jobs=[
-["학생","Pelajar"],["선생님","Guru"],
-["회사원","Karyawan perusahaan"],["근로자","Pekerja"],
-["경찰관","Polisi"],["소방관","Pemadam kebakaran"],
+["학생","Pelajar"],["선생님","Guru"],["회사원","Karyawan perusahaan"],
+["근로자","Pekerja"],["경찰관","Polisi"],["소방관","Pemadam kebakaran"],
 ["공무원","Pegawai negeri"],["점원","Pramuniaga"],
-["의사","Dokter"],["간호사","Perawat"],
-["요리사","Koki"],["운전기사","Sopir"],
-["기술자","Teknisi"],["목수","Tukang kayu"],
+["의사","Dokter"],["간호사","Perawat"],["요리사","Koki"],
+["운전기사","Sopir"],["기술자","Teknisi"],["목수","Tukang kayu"],
 ["농부","Petani"],["어부","Nelayan"]
 ];
 
-function renderChapters(){
-const list=document.getElementById("chapterList");
-list.innerHTML="";
-chapters.forEach(c=>{
-const done=completed.includes(c.id);
-const el=document.createElement("div");
-el.className="chapter"+(done?" done":"");
-el.innerHTML=`
-<div class="num">${c.id}</div>
-<div class="chapter-info"><b>${c.title}</b>
-<small>${done?"✓ Sudah dipelajari":"Belum dipelajari"}</small></div>
-<button onclick="openChapter(${c.id})">Belajar</button>`;
-list.appendChild(el);
-});
-updateProgress();
-}
+let completed=JSON.parse(localStorage.getItem("epsCompleted")||"[]");
+let currentChapter=1;
+let currentTab="overview";
+
+const quizzes={
+1:[
+{q:"Apa arti 네팔 사람입니다?",a:["Saya orang Nepal","Saya orang Korea","Saya guru","Saya pelajar"],c:0,e:"네팔 사람 berarti orang Nepal."},
+{q:"Bahasa Korea untuk pekerja adalah ...",a:["학생","근로자","의사","농부"],c:1,e:"근로자 berarti pekerja."},
+{q:"Bentuk pertanyaan dari 입니다 adalah ...",a:["은","는","입니까?","입니다"],c:2,e:"입니까? digunakan untuk bertanya secara formal."},
+{q:"Partikel untuk kata benda tanpa 받침 adalah ...",a:["은","는","입니까","입니다"],c:1,e:"는 digunakan setelah kata benda tanpa konsonan akhir."},
+{q:"Apa arti 어느 나라 사람입니까?",a:["Siapa nama Anda?","Apa pekerjaan Anda?","Anda tinggal di mana?","Anda berasal dari negara mana?"],c:3,e:"어느 나라 사람입니까? menanyakan asal negara."}
+],
+2:[
+{q:"Apa arti 시계?",a:["Kalender","Jam","Pulpen","Gunting"],c:1,e:"시계 berarti jam atau arloji."},
+{q:"Bahasa Korea untuk dompet adalah ...",a:["지갑","가방","우산","열쇠"],c:0,e:"지갑 berarti dompet."},
+{q:"Kalimat 'Ini gelas' yang benar adalah ...",a:["컵예요","컵이에요","컵가 아니에요","컵입니다요"],c:1,e:"컵 memiliki 받침 sehingga menggunakan 이에요."},
+{q:"Apa arti 이건 뭐예요?",a:["Itu apa?","Ini apa?","Siapa itu?","Di mana ini?"],c:1,e:"이건 merupakan singkatan dari 이것은."},
+{q:"Bentuk negatif yang benar untuk 지갑 adalah ...",a:["지갑가 아니에요","지갑는 아니에요","지갑이 아니에요","지갑예요 아니에요"],c:2,e:"지갑 memiliki 받침 sehingga menggunakan 이 아니에요."},
+{q:"저것은 jika disingkat dalam percakapan menjadi ...",a:["저게","저건","그건","이건"],c:1,e:"저것은 menjadi 저건 dalam percakapan."},
+{q:"Apa arti 베개?",a:["Selimut","Bantal","Sisir","Cermin"],c:1,e:"베개 berarti bantal."}
+]
+};
 
 function updateProgress(){
 document.getElementById("progressText").textContent=completed.length+" / 30 Bab";
 document.getElementById("progressFill").style.width=(completed.length/30*100)+"%";
 }
 
-function showChapterList(){
+function renderChapters(){
+let list=document.getElementById("chapterList");
+list.innerHTML="";
+for(let i=1;i<=30;i++){
+let c=chapters.find(x=>x.id===i);
+let title=c?c.title+" · "+c.sub.split(" · ")[1]:"Materi Bab "+i;
+let done=completed.includes(i);
+let el=document.createElement("div");
+el.className="chapter"+(done?" done":"");
+el.innerHTML=`<div class="num">${i}</div>
+<div class="chapter-info"><b>${title}</b>
+<small>${done?"✓ Sudah dipelajari":c?"Belum dipelajari":"Menunggu materi"}</small></div>
+<button onclick="openChapter(${i})">${c?"Belajar":"Segera"}</button>`;
+list.appendChild(el);
+}
+updateProgress();
+}
+
+function showChapters(){
 document.getElementById("home").classList.remove("hidden");
 document.getElementById("lesson").classList.add("hidden");
 }
 
-function goHome(){showChapterList();}
+function goHome(){showChapters();}
 
 function openChapter(id){
-if(id===1){openLesson(1,"overview");return;}
-if(id===2){
-alert("Materi Bab 2 akan kita isi setelah Bab 1 selesai.");
+if(!chapters.some(c=>c.id===id)){
+alert("Materi Bab "+id+" akan ditambahkan sesuai urutan PDF.");
 return;
 }
-alert("Materi Bab "+id+" akan ditambahkan secara bertahap sesuai buku.");
+openLesson(id,"overview");
 }
 
 function openLesson(id,tab){
+currentChapter=id;
+let c=chapters.find(x=>x.id===id);
 document.getElementById("home").classList.add("hidden");
 document.getElementById("lesson").classList.remove("hidden");
+document.getElementById("chapterNumber").textContent="CHAPTER "+String(id).padStart(2,"0");
+document.getElementById("lessonTitle").textContent=c.title;
+document.getElementById("lessonSubtitle").textContent=c.sub;
+document.getElementById("lessonObjective").textContent="Tujuan: "+c.objective;
+selectTab(tab);
+window.scrollTo(0,0);
+}
+
+function selectTab(tab){
+currentTab=tab;
 document.querySelectorAll("#tabs button").forEach(b=>{
 b.classList.toggle("active",b.dataset.tab===tab);
 });
 renderLesson(tab);
-window.scrollTo(0,0);
+}
+
+function sound(korean){
+if(!("speechSynthesis" in window)){
+alert("Browser ini belum mendukung suara otomatis.");
+return;
+}
+speechSynthesis.cancel();
+let utterance=new SpeechSynthesisUtterance(korean);
+utterance.lang="ko-KR";
+utterance.rate=.78;
+speechSynthesis.speak(utterance);
 }
 
 function wordList(data){
-return data.map(w=>`<div class="word"><strong>${w[0]}</strong><span>${w[1]}</span></div>`).join("");
+return data.map(w=>`<div class="word">
+<strong>${w[0]}</strong><span>${w[1]}</span>
+<button class="sound" onclick="sound('${w[0]}')" aria-label="Dengarkan ${w[0]}">🔊</button>
+</div>`).join("");
 }
 
 function renderLesson(tab){
-const box=document.getElementById("lessonContent");
+let box=document.getElementById("lessonContent");
 let html="";
 
 if(tab==="overview"){
+if(currentChapter===1){
 html=`
 <div class="card">
 <h3>🎯 Tujuan Pembelajaran</h3>
-<p>1. Bertanya dan menjawab tentang asal negara seseorang.</p>
-<p>2. Bertanya dan menjawab tentang pekerjaan seseorang.</p>
+<p>Bertanya dan menjawab tentang negara asal seseorang.</p>
+<p>Bertanya dan menjawab tentang pekerjaan seseorang.</p>
 </div>
 <div class="card">
-<h3>📌 Materi dalam Bab 1</h3>
-<p>• Nama negara dan pekerjaan.</p>
-<p>• Tata bahasa 입니다, 입니까?, 은/는.</p>
-<p>• Percakapan memperkenalkan diri.</p>
-<p>• Pelafalan vokal ㅏ, ㅓ, ㅗ.</p>
+<h3>📌 Isi Bab 1</h3>
+<p>• 나라 이름 — Nama negara.</p>
+<p>• 직업명 — Nama pekerjaan.</p>
+<p>• 입니다, 입니까?</p>
+<p>• 은/는.</p>
+<p>• Pelafalan ㅏ, ㅓ, ㅗ.</p>
 <p>• Etika salam di Korea.</p>
 </div>
 <div class="card">
-<h3>💡 Contoh Perkenalan</h3>
-<div class="example">
-<div class="korean">안녕하세요? 아궁입니다.</div>
-Halo, saya Agung.
-<div class="korean">동티모르 사람입니다.</div>
-Saya orang Timor Leste.
+<h3>Contoh Perkenalan</h3>
+<div class="example"><div class="korean">안녕하세요? 아궁입니다.</div>Halo, saya Agung.
+<div class="korean">동티모르 사람입니다.</div>Saya orang Timor Leste.
+<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다.')">🔊 Dengarkan</button>
 </div>
-<button class="primary" onclick="openLesson(1,'vocab')">Mulai belajar kosakata →</button>
 </div>`;
+}else{
+html=`
+<div class="card">
+<h3>🎯 Tujuan Pembelajaran</h3>
+<p>Bertanya dan menjawab nama benda.</p>
+<p>Bertanya dan menjawab menggunakan kata tunjuk.</p>
+</div>
+<div class="card">
+<h3>📌 Isi Bab 2</h3>
+<p>• 사무실 물건 — Perlengkapan kantor.</p>
+<p>• 생활용품 — Kebutuhan sehari-hari.</p>
+<p>• 이에요/예요.</p>
+<p>• 이/가 아니에요.</p>
+<p>• 이건, 그건, 저건.</p>
+<p>• Pelafalan ㅜ dan ㅡ.</p>
+<p>• Tips membeli kebutuhan sehari-hari secara hemat di Korea.</p>
+</div>
+<div class="card">
+<h3>Contoh Percakapan</h3>
+<div class="example"><div class="korean">이건 뭐예요?</div>Ini apa?
+<div class="korean">시계예요.</div>Ini jam.
+<button class="sound" onclick="sound('이건 뭐예요? 시계예요.')">🔊 Dengarkan</button></div>
+</div>`;
+}
 }
 
 if(tab==="vocab"){
-html=`
-<div class="card">
-<h3>🌏 Kosakata: 나라 이름</h3>
-<p class="muted">Nama negara · 18 kosakata dari buku, halaman 51.</p>
-${wordList(countries)}
-</div>
-<div class="card">
-<h3>👷 Kosakata: 직업명</h3>
-<p class="muted">Nama pekerjaan · 16 kosakata dari buku, halaman 54.</p>
-${wordList(jobs)}
-</div>
-<div class="card">
-<h3>Ungkapan tambahan</h3>
-${wordList([
-["어느","Yang mana"],
-["사람","Orang"],
-["이름","Nama"],
-["국적","Kewarganegaraan"],
-["누구","Siapa"],
-["씨","Tuan / Nona"],
-["저","Saya"],
-["네","Ya"],
-["아니요","Tidak"]
-])}
-</div>`;
+if(currentChapter===1){
+html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
+<div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>
+<div class="card"><h3>Ungkapan tambahan</h3>${wordList([["어느","Yang mana"],["사람","Orang"],["이름","Nama"],["국적","Kewarganegaraan"],["누구","Siapa"],["씨","Tuan/Nona"],["저","Saya"],["네","Ya"],["아니요","Tidak"]])}</div>`;
+}else{
+html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3><p class="muted">Kosakata halaman 61 buku.</p>${wordList(office)}</div>
+<div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3><p class="muted">Kosakata halaman 64 buku.</p>${wordList(daily)}</div>
+<div class="card"><h3>Kata tunjuk</h3>${wordList([["이것","Ini"],["그것","Itu"],["저것","Itu (yang jauh)"],["무엇 / 뭐","Apa"]])}</div>`;
+}
 }
 
 if(tab==="grammar"){
+if(currentChapter===1){
 html=`
-<div class="card">
-<h3>1. 입니다 / 입니까?</h3>
-<p><b>입니다</b> digunakan untuk menyatakan identitas atau sifat subjek dalam situasi formal.</p>
-<p><b>입니까?</b> merupakan bentuk pertanyaan dari 입니다.</p>
+<div class="card"><h3>1. 입니다 / 입니까?</h3>
+<p>입니다 digunakan untuk menyatakan identitas atau sifat dalam situasi formal. 입니까? adalah bentuk pertanyaannya.</p>
+<div class="example"><div class="korean">저는 네팔 사람입니다.</div>Saya orang Nepal.
+<div class="korean">어느 나라 사람입니까?</div>Orang negara mana?</div></div>
+<div class="card"><h3>2. 은 / 는</h3>
+<p>Partikel untuk menunjukkan topik pembicaraan.</p>
+<div class="example"><b>은</b> setelah kata benda dengan 받침.<br>투안은 목수입니다.<br><br><b>는</b> setelah kata benda tanpa 받침.<br>자야는 학생입니다.</div></div>`;
+}else{
+html=`
+<div class="card"><h3>1. 이에요 / 예요</h3>
+<p>Digunakan dalam situasi informal yang sopan untuk menyatakan identitas atau nama benda.</p>
+<div class="example"><b>이에요</b> digunakan setelah kata benda dengan 받침 (konsonan akhir).<br>
+<div class="korean">컵이에요.</div>Ini gelas.
+<br><b>예요</b> digunakan setelah kata benda tanpa 받침.<br>
+<div class="korean">시계예요.</div>Ini jam.</div>
+<p>Untuk bertanya, gunakan bentuk 이에요?/예요? dengan intonasi naik.</p>
+</div>
+<div class="card"><h3>2. 이/가 아니에요</h3>
+<p>Digunakan untuk menyatakan bahwa sesuatu bukan identitas atau benda yang disebutkan.</p>
+<div class="example"><b>이 아니에요</b> setelah kata benda dengan 받침.<br>
+<div class="korean">지갑이 아니에요.</div>Bukan dompet.
+<br><b>가 아니에요</b> setelah kata benda tanpa 받침.<br>
+<div class="korean">의사가 아니에요.</div>Bukan dokter.</div>
+<p>Bentuk formalnya adalah 이/가 아닙니다.</p>
+</div>
+<div class="card"><h3>3. Kata tunjuk dalam percakapan</h3>
 <div class="example">
-<div class="korean">저는 네팔 사람입니다.</div>
-Saya orang Nepal.
-<div class="korean">어느 나라 사람입니까?</div>
-Orang negara mana?
+이것은 → 이건<br>그것은 → 그건<br>저것은 → 저건<br><br>
+이것이 → 이게<br>그것이 → 그게<br>저것이 → 저게
 </div>
+<p>Dalam percakapan, bentuk singkat tersebut umum digunakan.</p>
 </div>
-<div class="card">
-<h3>2. 은 / 는</h3>
-<p>Partikel ini digunakan untuk menunjukkan topik atau hal yang sedang dibicarakan.</p>
+<div class="card"><h3>4. Kepemilikan: 의</h3>
+<p>Menunjukkan pemilik atau hubungan antara dua kata benda.</p>
 <div class="example">
-<b>은</b> digunakan setelah kata benda dengan 받침 (konsonan akhir).<br>
-투안은 목수입니다.<br><br>
-<b>는</b> digunakan setelah kata benda tanpa 받침.<br>
-자야는 학생입니다.
+<div class="korean">마두 씨의 가방</div>Tas milik Madhu.
+<div class="korean">제 열쇠</div>Kunci saya.
 </div>
-<p class="muted">Contoh di atas mengikuti penjelasan grammar pada halaman 52 dan 55 buku.</p>
-</div>
-<div class="card">
-<h3>✍️ Pola kalimat</h3>
-<div class="example">
-저는 + negara + 사람입니다.<br>
-저는 인도네시아 사람입니다.<br>
-Saya orang Indonesia.
-</div>
-<div class="example">
-Nama + 은/는 + pekerjaan + 입니다.<br>
-아궁은 근로자입니다.<br>
-Agung adalah pekerja.
-</div>
+<p>저의 menjadi 제, 나의 menjadi 내, dan 너의 menjadi 네 dalam bentuk yang umum digunakan.</p>
+<p class="muted">Bagian ini merupakan penjelasan tambahan pada halaman 66, bukan dua poin grammar utama bab.</p>
 </div>`;
+}
 }
 
 if(tab==="dialog"){
+if(currentChapter===1){
 html=`
-<div class="card">
-<h3>💬 Percakapan 1: Menanyakan negara asal</h3>
-<div class="example">
-<b>아궁</b>
-<div class="korean">안녕하세요? 아궁입니다.</div>
-Halo, saya Agung.
-<div class="korean">동티모르 사람입니다.</div>
-Saya orang Timor Leste.
+<div class="card"><h3>Percakapan 1 — Negara asal</h3>
+<div class="dialog"><b>아궁</b><p class="korean">안녕하세요? 아궁입니다. 동티모르 사람입니다.</p>Halo, saya Agung. Saya orang Timor Leste.</div>
+<div class="dialog"><b>마두</b><p class="korean">안녕하세요? 마두입니다.</p>Halo, saya Madhu.</div>
+<div class="dialog"><b>아궁</b><p class="korean">어느 나라 사람입니까?</p>Anda berasal dari negara mana?</div>
+<div class="dialog"><b>마두</b><p class="korean">네팔 사람입니다.</p>Saya orang Nepal.</div>
+<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다. 안녕하세요? 마두입니다. 어느 나라 사람입니까? 네팔 사람입니다.')">🔊 Dengarkan dialog</button>
 </div>
-<div class="example">
-<b>마두</b>
-<div class="korean">안녕하세요? 마두입니다.</div>
-Halo, saya Madhu.
+<div class="card"><h3>Percakapan 2 — Pekerjaan</h3>
+<div class="dialog"><b>닛차난</b><p class="korean">안녕하세요? 저는 닛차난입니다. 태국 사람입니다.</p>Halo, saya Nitchanan. Saya orang Thailand.</div>
+<div class="dialog"><b>칼로</b><p class="korean">안녕하세요? 저는 칼로입니다. 필리핀 사람입니다.</p>Halo, saya Carlo. Saya orang Filipina.</div>
+<div class="dialog"><b>닛차난</b><p class="korean">칼로 씨는 학생입니까?</p>Carlo, apakah kamu pelajar?</div>
+<div class="dialog"><b>칼로</b><p class="korean">아니요. 저는 근로자입니다.</p>Bukan. Saya pekerja.</div>
 </div>
-<div class="example">
-<b>아궁</b>
-<div class="korean">어느 나라 사람입니까?</div>
-Kamu berasal dari negara mana?
+<div class="card"><h3>Ungkapan penting</h3><div class="korean">잘 부탁드립니다.</div>Mohon bantuannya / Senang berkenalan dengan Anda.</div>`;
+}else{
+html=`
+<div class="card"><h3>Percakapan 1 — Menanyakan benda</h3>
+<div class="dialog"><b>자하라</b><p class="korean">유진 씨, 이건 뭐예요?</p>Yujin, ini apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">달력이에요.</p>Ini kalender.</div>
+<div class="dialog"><b>자하라</b><p class="korean">저건 뭐예요?</p>Itu apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">아, 저건 시계예요.</p>Oh, itu jam.</div>
+<button class="sound" onclick="sound('유진 씨, 이건 뭐예요? 달력이에요. 저건 뭐예요? 아, 저건 시계예요.')">🔊 Dengarkan dialog</button>
 </div>
-<div class="example">
-<b>마두</b>
-<div class="korean">네팔 사람입니다.</div>
-Saya orang Nepal.
+<div class="card"><h3>Percakapan 2 — Menanyakan kepemilikan</h3>
+<div class="dialog"><b>유수프</b><p class="korean">아궁 씨, 이건 마두 씨의 가방이에요?</p>Agung, apakah ini tas milik Madhu?</div>
+<div class="dialog"><b>아궁</b><p class="korean">아니요, 제 가방이에요.</p>Bukan, ini tas saya.</div>
+<div class="dialog"><b>유수프</b><p class="korean">이건 뭐예요?</p>Ini apa?</div>
+<div class="dialog"><b>아궁</b><p class="korean">마두 씨의 가족사진이에요.</p>Ini foto keluarga Madhu.</div>
 </div>
-</div>
-<div class="card">
-<h3>💬 Percakapan 2: Menanyakan pekerjaan</h3>
-<div class="example">
-<b>닛차난</b>
-<div class="korean">칼로 씨는 학생입니까?</div>
-Carlo, apakah kamu pelajar?
-</div>
-<div class="example">
-<b>칼로</b>
-<div class="korean">아니요. 저는 근로자입니다.</div>
-Bukan. Saya seorang pekerja.
-</div>
-</div>
-<div class="card">
-<h3>Ungkapan penting</h3>
-<div class="korean">잘 부탁드립니다.</div>
-Mohon bantuannya / Senang berkenalan dengan Anda.
-<p class="muted">Ungkapan ini biasa digunakan ketika memperkenalkan diri atau bertemu seseorang untuk pertama kali.</p>
+<div class="card"><h3>Ungkapan penting</h3>
+<div class="korean">내일 뵙겠습니다.</div>Besok sampai bertemu lagi / Sampai jumpa besok.
+</div>`;
+}
+}
+
+if(tab==="pronunciation"){
+html=currentChapter===1?`
+<div class="card"><h3>Pelafalan ㅏ, ㅓ, ㅗ</h3>
+<p>ㅏ diucapkan dengan mulut terbuka lebar.</p>
+<p>ㅓ diucapkan dengan mulut sedikit kurang terbuka daripada ㅏ.</p>
+<p>ㅗ diucapkan dengan mulut lebih tertutup daripada ㅓ dan bibir dibulatkan ke depan.</p>
+${wordList([["아","A"],["어","Eo"],["오","O"],["아기","Bayi"],["어제","Kemarin"],["오리","Bebek"]])}
+</div>`:`
+<div class="card"><h3>Pelafalan ㅜ dan ㅡ</h3>
+<p>ㅜ diucapkan dengan bibir dibulatkan.</p>
+<p>ㅡ diucapkan dengan bibir direntangkan rata.</p>
+${wordList([["우","U"],["으","Eu"],["구름","Awan"],["그네","Ayunan"],["구두","Sepatu formal"],["그림","Gambar"]])}
 </div>`;
 }
 
 if(tab==="culture"){
+html=currentChapter===1?`
+<div class="card"><h3>한국의 인사 예절</h3><h3>Etika salam di Korea</h3>
+<p>Di Korea, cara memberi salam berbeda tergantung kepada siapa kita berbicara.</p>
+<div class="example"><b>Kepada orang lebih tua atau berkedudukan lebih tinggi</b><p>Gunakan 안녕하세요? atau 안녕하십니까? sambil menundukkan kepala atau membungkukkan badan.</p></div>
+<div class="example"><b>Kepada orang lebih muda atau teman dekat</b><p>안녕? dapat digunakan sambil mengangkat atau melambaikan tangan ringan.</p></div>
+<p>Salam tersebut dapat digunakan pagi, siang, maupun malam.</p>
+<p>Dalam situasi resmi, orang biasanya berjabat tangan. Ketika berjabat tangan dengan orang yang jauh lebih tua atau berkedudukan lebih tinggi, tangan kiri menopang lengan atau tangan kanan.</p>
+</div>`:`
+<div class="card"><h3>한국에서 알뜰하게 생필품을 구입하는 팁</h3><h3>Tips membeli kebutuhan sehari-hari dengan hemat di Korea</h3>
+<div class="example"><b>Diskon supermarket</b><p>Supermarket besar sering mengadakan promosi 1+1, 2+1, dan harga khusus akhir pekan. Informasi diskon dapat diperoleh dari brosur.</p></div>
+<div class="example"><b>Belanja online</b><p>Mal online menyediakan acara diskon dan kupon yang dapat digunakan untuk mendapatkan harga lebih murah.</p></div>
+<div class="example"><b>Platform barang bekas</b><p>Platform seperti 당근 (Danggeun/Karrot) dapat digunakan untuk membeli dan menjual barang bekas. Transaksi umumnya dilakukan langsung antara orang yang tinggal di wilayah yang sama.</p></div>
+</div>`;
+}
+
+if(tab==="reading"){
+html=currentChapter===1?`
+<div class="card"><h3>Latihan Membaca Bab 1</h3>
+<p>Bacalah informasi berikut, kemudian jawab pertanyaannya.</p>
+<div class="example"><b>외국인 등록증</b><br>성명: 휘엔<br>국가: 베트남<br>체류자격: 비전문취업(E-9)</div>
+<p>1. 휘엔 씨는 어느 나라 사람입니까?</p>
+<div id="reading1"></div>
+<p>2. 직업을 나타내는 kata yang benar adalah ...</p>
+<div id="reading2"></div>
+</div>`:`
+<div class="card"><h3>Latihan Membaca Bab 2</h3>
+<p>Bacalah teks berikut.</p>
+<div class="example">중고 거래 플랫폼을 이용하면 생필품을 싸게 구할 수 있습니다. 생활용품뿐만 아니라 가전제품, 가구도 살 수 있습니다.</div>
+<p>1. Apa yang bisa dibeli melalui platform barang bekas?</p>
+<div id="reading1"></div>
+<p>2. Apakah barang bekas selalu harus dikirim melalui paket?</p>
+<div id="reading2"></div>
+</div>`;
+}
+
+if(tab==="listening"){
 html=`
 <div class="card">
-<h3>🇰🇷 한국의 인사 예절</h3>
-<h3>Etika salam di Korea</h3>
-<p>Menurut materi budaya pada halaman 57, cara memberi salam di Korea berbeda sesuai usia dan kedudukan orang yang disapa.</p>
+<h3>🎧 Latihan Listening Bab ${currentChapter}</h3>
+<p class="muted">Latihan menggunakan suara sintetis browser, bukan rekaman audio asli dari buku.</p>
+<p>Tekan tombol suara, dengarkan kalimat Korea, lalu pilih jawaban.</p>
 <div class="example">
-<b>Kepada orang yang lebih tua atau memiliki kedudukan lebih tinggi</b>
-<p>Gunakan 안녕하세요? atau 안녕하십니까? sambil menundukkan kepala atau membungkukkan badan.</p>
+${currentChapter===1?'<div class="korean">어느 나라 사람입니까?</div>':'<div class="korean">이건 휴대폰이에요?</div>'}
+<button class="sound" onclick="sound('${currentChapter===1?'어느 나라 사람입니까?':'이건 휴대폰이에요?'}')">🔊 Putar suara</button>
 </div>
-<div class="example">
-<b>Kepada teman dekat atau orang yang lebih muda</b>
-<p>안녕? dapat digunakan sambil mengangkat atau melambaikan tangan dengan ringan.</p>
-</div>
-<div class="example">
-<b>Dalam situasi resmi</b>
-<p>Salam biasanya dilakukan dengan berjabat tangan. Ketika berjabat tangan dengan orang yang jauh lebih tua atau berkedudukan tinggi, tangan kiri menopang lengan atau tangan kanan.</p>
-</div>
-<p class="muted">Salam 안녕하세요?, 안녕하십니까?, dan 안녕? dapat digunakan pagi, siang, maupun malam.</p>
+<div id="listeningQuestion"></div>
 </div>`;
 }
 
 if(tab==="quiz"){
-html=`
-<div class="card">
-<h3>📝 Kuis Bab 1</h3>
-<p class="muted">Pilih satu jawaban yang paling tepat. Ada 5 pertanyaan.</p>
+html=`<div class="card">
+<h3>📝 Kuis Bab ${currentChapter}</h3>
+<p class="muted">Pilih satu jawaban yang paling tepat. Semua soal merupakan latihan buatan berdasarkan materi bab.</p>
 <div id="quizArea"></div>
 <button class="primary" onclick="checkQuiz()">Periksa Jawaban</button>
 <div id="quizResult"></div>
@@ -375,55 +486,86 @@ html=`
 }
 
 box.innerHTML=html;
-if(tab==="quiz") renderQuiz();
+
+if(tab==="quiz")renderQuiz();
+if(tab==="reading")renderReading();
+if(tab==="listening")renderListening();
 }
 
-const questions=[
-{q:"Apa arti 네팔 사람입니다?",a:["Saya orang Nepal","Saya orang Korea","Saya seorang guru","Saya seorang pelajar"],c:0},
-{q:"Bahasa Korea untuk 'pekerja' adalah ...",a:["학생","근로자","의사","농부"],c:1},
-{q:"Bentuk pertanyaan dari 입니다 adalah ...",a:["은","는","입니까?","입니다"],c:2},
-{q:"Partikel yang digunakan setelah kata benda tanpa 받침 adalah ...",a:["은","는","입니까","입니다"],c:1},
-{q:"Apa arti 어느 나라 사람입니까?",a:["Siapa nama Anda?","Apa pekerjaan Anda?","Anda tinggal di mana?","Anda berasal dari negara mana?"],c:3}
-];
-
 function renderQuiz(){
-const area=document.getElementById("quizArea");
-area.innerHTML=questions.map((q,i)=>`
+let qs=quizzes[currentChapter];
+document.getElementById("quizArea").innerHTML=qs.map((q,i)=>`
 <div style="margin:20px 0">
 <b>${i+1}. ${q.q}</b>
-${q.a.map((a,j)=>`
-<label class="answer">
-<input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}
-</label>`).join("")}
+${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}">${String.fromCharCode(65+j)}. ${a}</label>`).join("")}
 </div>`).join("");
 }
 
 function checkQuiz(){
-let score=0,answered=0;
-questions.forEach((q,i)=>{
-const selected=document.querySelector('input[name="q'+i+'"]:checked');
+let qs=quizzes[currentChapter],score=0,answered=0,details="";
+qs.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
 if(selected){
 answered++;
 if(Number(selected.value)===q.c)score++;
 }
 });
-const result=document.getElementById("quizResult");
-if(answered<questions.length){
-result.innerHTML='<div class="result">Jawab semua pertanyaan terlebih dahulu. Terjawab '+answered+' dari 5.</div>';
+let result=document.getElementById("quizResult");
+if(answered<qs.length){
+result.innerHTML='<div class="result">Jawab semua soal terlebih dahulu. Terjawab '+answered+' dari '+qs.length+'.</div>';
 return;
 }
-result.innerHTML='<div class="result"><h3>Nilai kamu: '+score+'/5</h3>'+
-(score===5?'Hebat! Semua jawaban benar.':'Terus berlatih! Pelajari kembali materi yang belum dikuasai.')+
-'</div>';
+qs.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+let correct=Number(selected.value)===q.c;
+details+=`<p><b>${i+1}. ${correct?"✓ Benar":"✗ Salah"}</b><br>${q.e}</p>`;
+});
+result.innerHTML=`<div class="result"><h3>Nilai: ${score}/${qs.length}</h3>${score===qs.length?"Hebat! Semua jawaban benar.":"Pelajari kembali pembahasan berikut."}${details}</div>`;
 }
 
-function finishChapter(){
-if(!completed.includes(1)){
-completed.push(1);
+function renderReading(){
+let a=document.getElementById("reading1");
+let b=document.getElementById("reading2");
+if(currentChapter===1){
+a.innerHTML=`
+${["Nepal","Vietnam","Indonesia","Thailand"].map((x,i)=>`<label class="answer"><input type="radio" name="r1" value="${i}">${x}</label>`).join("")}`;
+b.innerHTML=`
+${["여자","농부","남자","25세"].map((x,i)=>`<label class="answer"><input type="radio" name="r2" value="${i}">${x}</label>`).join("")}`;
+}else{
+a.innerHTML=`
+${["Hanya makanan","Kebutuhan sehari-hari, elektronik dan furnitur","Hanya pakaian","Hanya kendaraan"].map((x,i)=>`<label class="answer"><input type="radio" name="r1" value="${i}">${x}</label>`).join("")}`;
+b.innerHTML=`
+${["Ya, selalu","Tidak, banyak transaksi dilakukan langsung","Tidak bisa membeli barang bekas","Hanya melalui toko resmi"].map((x,i)=>`<label class="answer"><input type="radio" name="r2" value="${i}">${x}</label>`).join("")}`;
+}
+}
+
+function renderListening(){
+let area=document.getElementById("listeningQuestion");
+let options=currentChapter===1?
+["Saya orang Nepal","Saya pekerja","Saya guru","Saya orang Thailand"]:
+["Ya, ini HP","Bukan, ini bukan HP","Ini kalender","Ini tas"];
+area.innerHTML=`
+<p>${currentChapter===1?"Apa arti jawaban yang sesuai untuk pertanyaan tentang asal negara?":"Apa jawaban yang tepat jika benda tersebut memang HP?"}</p>
+${options.map((x,i)=>`<label class="answer"><input type="radio" name="listen" value="${i}">${x}</label>`).join("")}
+<button class="primary" onclick="checkListening()">Periksa jawaban</button>
+<div id="listenResult"></div>`;
+}
+
+function checkListening(){
+let selected=document.querySelector('input[name="listen"]:checked');
+let result=document.getElementById("listenResult");
+if(!selected){result.innerHTML='<div class="result">Pilih jawaban terlebih dahulu.</div>';return;}
+let correct=Number(selected.value)===0;
+result.innerHTML='<div class="result">'+(correct?"Benar!":"Belum tepat. Coba dengarkan kembali.")+'</div>';
+}
+
+function markComplete(){
+if(!completed.includes(currentChapter)){
+completed.push(currentChapter);
 localStorage.setItem("epsCompleted",JSON.stringify(completed));
 }
 renderChapters();
-alert("Bab 1 berhasil ditandai selesai!");
+alert("Bab "+currentChapter+" berhasil ditandai selesai!");
 }
 
 renderChapters();
