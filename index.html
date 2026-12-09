@@ -31,8 +31,6 @@ h2.section{font-size:19px;margin:25px 0 13px}
 .chapter-info small{display:block;color:#87918a;margin-top:5px}
 button{cursor:pointer}
 .chapter button,.primary{background:#174b36;color:white;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
-.chapter.done .num{background:#d8eddf}
-.chapter.done button{background:#278052}
 .hidden{display:none!important}
 .back{background:#e8eee8;color:#174b36;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin-bottom:14px}
 .tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 13px}
@@ -50,12 +48,13 @@ p{line-height:1.65;margin:8px 0}
 .korean{font-size:19px;font-weight:bold;color:#174b36}
 .dialog{padding:12px 0;border-bottom:1px solid #edf0ec}
 .dialog b{font-size:13px;color:#278052}
-.answer{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:white;border:1px solid #dce5dc;border-radius:9px;color:#26382e}
+.answer{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:white;border:1px solid #dce5dc;border-radius:9px;color:#26382e;line-height:1.5}
 .answer:has(input:checked){background:#edf4ed;border-color:#278052}
 .answer input{margin-right:7px}
 .result{padding:14px;border-radius:9px;background:#edf4ed;margin-top:13px;line-height:1.6}
-footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 .primary:disabled{opacity:.5}
+.small-btn{border:1px solid #dce5dc;background:white;border-radius:8px;padding:9px;color:#174b36}
+footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
@@ -81,10 +80,9 @@ footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 <div class="menu">
 <button onclick="showChapters()"><span>📚</span><b>Materi Bab</b><small>Belajar sesuai urutan buku</small></button>
 <button onclick="openLesson(1,'vocab')"><span>🔤</span><b>Kosakata</b><small>Bahasa Korea dan Indonesia</small></button>
-<button onclick="openLesson(1,'quiz')"><span>📝</span><b>Latihan Soal</b><small>Uji pemahaman materi</small></button>
-<button onclick="openLesson(1,'dialog')"><span>💬</span><b>Percakapan</b><small>Latihan dialog Korea</small></button>
+<button onclick="openLesson(3,'quiz')"><span>📝</span><b>Latihan Soal</b><small>Uji pemahaman Bab 3</small></button>
+<button onclick="openLesson(3,'dialog')"><span>💬</span><b>Percakapan</b><small>Latihan dialog Korea</small></button>
 </div>
-
 <h2 class="section">Daftar Materi Buku</h2>
 <div id="chapterList"></div>
 </div>
@@ -113,29 +111,15 @@ footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 
 <div id="lessonContent"></div>
 </div>
-
 </div>
 
 <footer>EPS-TOPIK Learning · Belajar sedikit demi sedikit, setiap hari.</footer>
 
 <script>
 const chapters=[
-{id:1,title:"자기소개",sub:"Self Introduction · Perkenalan Diri",objective:"Bertanya dan menjawab tentang negara asal dan pekerjaan seseorang."},
-{id:2,title:"생활용품",sub:"Daily Necessities · Barang Kebutuhan Sehari-hari",objective:"Bertanya dan menjawab nama benda serta menggunakan kata tunjuk."}
-];
-
-const office=[
-["연필","Pensil"],["볼펜","Pulpen"],["가위","Gunting"],
-["칼","Cutter"],["시계","Jam"],["달력","Kalender"],
-["컴퓨터","Komputer"],["안경","Kacamata"],
-["휴대폰","Telepon genggam"],["계산기","Kalkulator"],["컵","Gelas"]
-];
-
-const daily=[
-["휴지","Tisu"],["가족사진","Foto keluarga"],["여권","Paspor"],
-["지갑","Dompet"],["열쇠","Kunci"],["가방","Tas"],
-["우산","Payung"],["화장품","Kosmetik"],
-["거울","Cermin"],["빗","Sisir"],["베개","Bantal"],["이불","Selimut"]
+{id:1,title:"자기소개",sub:"Self Introduction · Perkenalan Diri",objective:"Bertanya dan menjawab tentang negara asal dan pekerjaan."},
+{id:2,title:"생활용품",sub:"Daily Necessities · Kebutuhan Sehari-hari",objective:"Menyebutkan nama benda dan menggunakan kata tunjuk."},
+{id:3,title:"위치와 장소",sub:"Locations and Places · Lokasi dan Tempat",objective:"Menyebutkan benda di rumah serta menjelaskan lokasi seseorang atau benda."}
 ];
 
 const countries=[
@@ -158,9 +142,42 @@ const jobs=[
 ["농부","Petani"],["어부","Nelayan"]
 ];
 
-let completed=JSON.parse(localStorage.getItem("epsCompleted")||"[]");
-let currentChapter=1;
-let currentTab="overview";
+const office=[
+["연필","Pensil"],["볼펜","Pulpen"],["가위","Gunting"],
+["칼","Cutter"],["시계","Jam"],["달력","Kalender"],
+["컴퓨터","Komputer"],["안경","Kacamata"],
+["휴대폰","Telepon genggam"],["계산기","Kalkulator"],["컵","Gelas"]
+];
+
+const daily=[
+["휴지","Tisu"],["가족사진","Foto keluarga"],["여권","Paspor"],
+["지갑","Dompet"],["열쇠","Kunci"],["가방","Tas"],
+["우산","Payung"],["화장품","Kosmetik"],
+["거울","Cermin"],["빗","Sisir"],["베개","Bantal"],["이불","Selimut"]
+];
+
+// Bab 3: Kosakata sesuai halaman 71 dan 74 PDF
+const furniture=[
+["에어컨","AC"],["침대","Tempat tidur"],["의자","Kursi"],
+["책상","Meja"],["옷장","Lemari pakaian"],["소파","Sofa"],
+["텔레비전","Televisi"],["전자레인지","Microwave"],
+["세탁기","Mesin cuci"],["냉장고","Kulkas"],
+["청소기","Penyedot debu"],["식탁","Meja makan"]
+];
+
+const places=[
+["회사","Tempat kerja"],["식당","Restoran"],["은행","Bank"],
+["커피숍","Kedai kopi"],["편의점","Minimarket"],["시장","Pasar"],
+["미용실","Salon"],["슈퍼마켓","Supermarket"],["약국","Apotek"],
+["병원","Rumah sakit"],["우체국","Kantor pos"],["집","Rumah"],
+["방","Kamar"],["화장실","Toilet"],["거실","Ruang keluarga"],
+["부엌","Dapur"]
+];
+
+const pointing=[
+["여기","Di sini"],["거기","Di situ"],["저기","Di sana"],
+["어디","Di mana"],["기숙사","Asrama"]
+];
 
 const quizzes={
 1:[
@@ -168,18 +185,37 @@ const quizzes={
 {q:"Bahasa Korea untuk pekerja adalah ...",a:["학생","근로자","의사","농부"],c:1,e:"근로자 berarti pekerja."},
 {q:"Bentuk pertanyaan dari 입니다 adalah ...",a:["은","는","입니까?","입니다"],c:2,e:"입니까? digunakan untuk bertanya secara formal."},
 {q:"Partikel untuk kata benda tanpa 받침 adalah ...",a:["은","는","입니까","입니다"],c:1,e:"는 digunakan setelah kata benda tanpa konsonan akhir."},
-{q:"Apa arti 어느 나라 사람입니까?",a:["Siapa nama Anda?","Apa pekerjaan Anda?","Anda tinggal di mana?","Anda berasal dari negara mana?"],c:3,e:"어느 나라 사람입니까? menanyakan asal negara."}
+{q:"Apa arti 어느 나라 사람입니까?",a:["Siapa nama Anda?","Apa pekerjaan Anda?","Anda tinggal di mana?","Anda berasal dari negara mana?"],c:3,e:"Pertanyaan ini menanyakan asal negara."}
 ],
 2:[
-{q:"Apa arti 시계?",a:["Kalender","Jam","Pulpen","Gunting"],c:1,e:"시계 berarti jam atau arloji."},
+{q:"Apa arti 시계?",a:["Kalender","Jam","Pulpen","Gunting"],c:1,e:"시계 berarti jam."},
 {q:"Bahasa Korea untuk dompet adalah ...",a:["지갑","가방","우산","열쇠"],c:0,e:"지갑 berarti dompet."},
 {q:"Kalimat 'Ini gelas' yang benar adalah ...",a:["컵예요","컵이에요","컵가 아니에요","컵입니다요"],c:1,e:"컵 memiliki 받침 sehingga menggunakan 이에요."},
 {q:"Apa arti 이건 뭐예요?",a:["Itu apa?","Ini apa?","Siapa itu?","Di mana ini?"],c:1,e:"이건 merupakan singkatan dari 이것은."},
 {q:"Bentuk negatif yang benar untuk 지갑 adalah ...",a:["지갑가 아니에요","지갑는 아니에요","지갑이 아니에요","지갑예요 아니에요"],c:2,e:"지갑 memiliki 받침 sehingga menggunakan 이 아니에요."},
-{q:"저것은 jika disingkat dalam percakapan menjadi ...",a:["저게","저건","그건","이건"],c:1,e:"저것은 menjadi 저건 dalam percakapan."},
+{q:"저것은 jika disingkat menjadi ...",a:["저게","저건","그건","이건"],c:1,e:"저것은 menjadi 저건."},
 {q:"Apa arti 베개?",a:["Selimut","Bantal","Sisir","Cermin"],c:1,e:"베개 berarti bantal."}
+],
+3:[
+{q:"Apa arti 의자입니다?",a:["Ini meja","Ini kursi","Ini tempat tidur","Ini lemari"],c:1,e:"의자 berarti kursi."},
+{q:"소파 termasuk kelompok ...",a:["Musim","Cuaca","Furnitur","Hobi"],c:2,e:"소파 berarti sofa dan termasuk furnitur."},
+{q:"Manakah kalimat yang benar?",a:["방에 옷장가 없어요.","저는 농부이 아니에요.","다라 씨는 회사에 있어요.","유수프는 식당에 밥을 먹어요."],c:2,e:"에 digunakan untuk menunjukkan lokasi. 다라 씨는 회사에 있어요 berarti Dara berada di perusahaan."},
+{q:"Tempat yang tepat untuk memotong rambut adalah ...",a:["커피숍","편의점","우체국","미용실"],c:3,e:"미용실 berarti salon."},
+{q:"Manakah pernyataan yang benar tentang kota Korea?",a:["Incheon kota terbesar kedua","Korea memiliki enam kota khusus dan metropolitan","Wisatawan mengunjungi Busan karena pantainya","Seoul adalah pintu gerbang Korea"],c:2,e:"Buku menyebut Busan memiliki pantai indah yang menarik wisatawan."}
 ]
 };
+
+const listening3=[
+{q:"여기는 은행입니다.",prompt:"Dengarkan: 여기는 은행입니다.",a:["은행","식당","시장","약국"],c:0},
+{q:"의자가 있어요?",prompt:"Dengarkan: 의자가 있어요?",a:["네, 의자를 사요.","네, 의자가 많아요.","아니요, 의자예요.","아니요, 의자가 높아요."],c:1},
+{q:"시장에 어떻게 갔어요?",prompt:"Dengarkan: 시장에 어떻게 갔어요?",a:["어제 갔어요.","매일 갔어요.","친구가 갔어요.","지하철로 갔어요."],c:3},
+{q:"집에 에어컨이 있어요? 에어컨은 없어요. 선풍기가 있어요.",prompt:"Dengarkan percakapan tentang AC dan kipas angin.",a:["집안일","조리법","대중교통","전자제품"],c:3},
+{q:"근처에 시장이 있어요?",prompt:"Dengarkan: 근처에 시장이 있어요?",a:["네, 저는 시장에 자주 가요.","네, 시장에서 과일을 살 거예요.","아니요, 시장은 없고 마트는 있어요.","아니요, 채소는 시장에서 사는 게 좋아요."],c:2}
+];
+
+let completed=JSON.parse(localStorage.getItem("epsCompleted")||"[]");
+let currentChapter=1;
+let currentTab="overview";
 
 function updateProgress(){
 document.getElementById("progressText").textContent=completed.length+" / 30 Bab";
@@ -191,12 +227,11 @@ let list=document.getElementById("chapterList");
 list.innerHTML="";
 for(let i=1;i<=30;i++){
 let c=chapters.find(x=>x.id===i);
-let title=c?c.title+" · "+c.sub.split(" · ")[1]:"Materi Bab "+i;
 let done=completed.includes(i);
 let el=document.createElement("div");
 el.className="chapter"+(done?" done":"");
 el.innerHTML=`<div class="num">${i}</div>
-<div class="chapter-info"><b>${title}</b>
+<div class="chapter-info"><b>${c?c.title+" · "+c.sub.split(" · ")[1]:"Materi Bab "+i}</b>
 <small>${done?"✓ Sudah dipelajari":c?"Belum dipelajari":"Menunggu materi"}</small></div>
 <button onclick="openChapter(${i})">${c?"Belajar":"Segera"}</button>`;
 list.appendChild(el);
@@ -207,13 +242,14 @@ updateProgress();
 function showChapters(){
 document.getElementById("home").classList.remove("hidden");
 document.getElementById("lesson").classList.add("hidden");
+window.scrollTo(0,0);
 }
 
 function goHome(){showChapters();}
 
 function openChapter(id){
 if(!chapters.some(c=>c.id===id)){
-alert("Materi Bab "+id+" akan ditambahkan sesuai urutan PDF.");
+alert("Materi Bab "+id+" akan ditambahkan mengikuti urutan PDF.");
 return;
 }
 openLesson(id,"overview");
@@ -242,321 +278,21 @@ renderLesson(tab);
 
 function sound(korean){
 if(!("speechSynthesis" in window)){
-alert("Browser ini belum mendukung suara otomatis.");
+alert("Browser belum mendukung suara otomatis.");
 return;
 }
 speechSynthesis.cancel();
-let utterance=new SpeechSynthesisUtterance(korean);
-utterance.lang="ko-KR";
-utterance.rate=.78;
-speechSynthesis.speak(utterance);
+let u=new SpeechSynthesisUtterance(korean);
+u.lang="ko-KR";
+u.rate=.78;
+speechSynthesis.speak(u);
 }
 
 function wordList(data){
 return data.map(w=>`<div class="word">
 <strong>${w[0]}</strong><span>${w[1]}</span>
-<button class="sound" onclick="sound('${w[0]}')" aria-label="Dengarkan ${w[0]}">🔊</button>
+<button class="sound" onclick="sound('${w[0]}')">🔊</button>
 </div>`).join("");
-}
-
-function renderLesson(tab){
-let box=document.getElementById("lessonContent");
-let html="";
-
-if(tab==="overview"){
-if(currentChapter===1){
-html=`
-<div class="card">
-<h3>🎯 Tujuan Pembelajaran</h3>
-<p>Bertanya dan menjawab tentang negara asal seseorang.</p>
-<p>Bertanya dan menjawab tentang pekerjaan seseorang.</p>
-</div>
-<div class="card">
-<h3>📌 Isi Bab 1</h3>
-<p>• 나라 이름 — Nama negara.</p>
-<p>• 직업명 — Nama pekerjaan.</p>
-<p>• 입니다, 입니까?</p>
-<p>• 은/는.</p>
-<p>• Pelafalan ㅏ, ㅓ, ㅗ.</p>
-<p>• Etika salam di Korea.</p>
-</div>
-<div class="card">
-<h3>Contoh Perkenalan</h3>
-<div class="example"><div class="korean">안녕하세요? 아궁입니다.</div>Halo, saya Agung.
-<div class="korean">동티모르 사람입니다.</div>Saya orang Timor Leste.
-<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다.')">🔊 Dengarkan</button>
-</div>
-</div>`;
-}else{
-html=`
-<div class="card">
-<h3>🎯 Tujuan Pembelajaran</h3>
-<p>Bertanya dan menjawab nama benda.</p>
-<p>Bertanya dan menjawab menggunakan kata tunjuk.</p>
-</div>
-<div class="card">
-<h3>📌 Isi Bab 2</h3>
-<p>• 사무실 물건 — Perlengkapan kantor.</p>
-<p>• 생활용품 — Kebutuhan sehari-hari.</p>
-<p>• 이에요/예요.</p>
-<p>• 이/가 아니에요.</p>
-<p>• 이건, 그건, 저건.</p>
-<p>• Pelafalan ㅜ dan ㅡ.</p>
-<p>• Tips membeli kebutuhan sehari-hari secara hemat di Korea.</p>
-</div>
-<div class="card">
-<h3>Contoh Percakapan</h3>
-<div class="example"><div class="korean">이건 뭐예요?</div>Ini apa?
-<div class="korean">시계예요.</div>Ini jam.
-<button class="sound" onclick="sound('이건 뭐예요? 시계예요.')">🔊 Dengarkan</button></div>
-</div>`;
-}
-}
-
-if(tab==="vocab"){
-if(currentChapter===1){
-html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
-<div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>
-<div class="card"><h3>Ungkapan tambahan</h3>${wordList([["어느","Yang mana"],["사람","Orang"],["이름","Nama"],["국적","Kewarganegaraan"],["누구","Siapa"],["씨","Tuan/Nona"],["저","Saya"],["네","Ya"],["아니요","Tidak"]])}</div>`;
-}else{
-html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3><p class="muted">Kosakata halaman 61 buku.</p>${wordList(office)}</div>
-<div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3><p class="muted">Kosakata halaman 64 buku.</p>${wordList(daily)}</div>
-<div class="card"><h3>Kata tunjuk</h3>${wordList([["이것","Ini"],["그것","Itu"],["저것","Itu (yang jauh)"],["무엇 / 뭐","Apa"]])}</div>`;
-}
-}
-
-if(tab==="grammar"){
-if(currentChapter===1){
-html=`
-<div class="card"><h3>1. 입니다 / 입니까?</h3>
-<p>입니다 digunakan untuk menyatakan identitas atau sifat dalam situasi formal. 입니까? adalah bentuk pertanyaannya.</p>
-<div class="example"><div class="korean">저는 네팔 사람입니다.</div>Saya orang Nepal.
-<div class="korean">어느 나라 사람입니까?</div>Orang negara mana?</div></div>
-<div class="card"><h3>2. 은 / 는</h3>
-<p>Partikel untuk menunjukkan topik pembicaraan.</p>
-<div class="example"><b>은</b> setelah kata benda dengan 받침.<br>투안은 목수입니다.<br><br><b>는</b> setelah kata benda tanpa 받침.<br>자야는 학생입니다.</div></div>`;
-}else{
-html=`
-<div class="card"><h3>1. 이에요 / 예요</h3>
-<p>Digunakan dalam situasi informal yang sopan untuk menyatakan identitas atau nama benda.</p>
-<div class="example"><b>이에요</b> digunakan setelah kata benda dengan 받침 (konsonan akhir).<br>
-<div class="korean">컵이에요.</div>Ini gelas.
-<br><b>예요</b> digunakan setelah kata benda tanpa 받침.<br>
-<div class="korean">시계예요.</div>Ini jam.</div>
-<p>Untuk bertanya, gunakan bentuk 이에요?/예요? dengan intonasi naik.</p>
-</div>
-<div class="card"><h3>2. 이/가 아니에요</h3>
-<p>Digunakan untuk menyatakan bahwa sesuatu bukan identitas atau benda yang disebutkan.</p>
-<div class="example"><b>이 아니에요</b> setelah kata benda dengan 받침.<br>
-<div class="korean">지갑이 아니에요.</div>Bukan dompet.
-<br><b>가 아니에요</b> setelah kata benda tanpa 받침.<br>
-<div class="korean">의사가 아니에요.</div>Bukan dokter.</div>
-<p>Bentuk formalnya adalah 이/가 아닙니다.</p>
-</div>
-<div class="card"><h3>3. Kata tunjuk dalam percakapan</h3>
-<div class="example">
-이것은 → 이건<br>그것은 → 그건<br>저것은 → 저건<br><br>
-이것이 → 이게<br>그것이 → 그게<br>저것이 → 저게
-</div>
-<p>Dalam percakapan, bentuk singkat tersebut umum digunakan.</p>
-</div>
-<div class="card"><h3>4. Kepemilikan: 의</h3>
-<p>Menunjukkan pemilik atau hubungan antara dua kata benda.</p>
-<div class="example">
-<div class="korean">마두 씨의 가방</div>Tas milik Madhu.
-<div class="korean">제 열쇠</div>Kunci saya.
-</div>
-<p>저의 menjadi 제, 나의 menjadi 내, dan 너의 menjadi 네 dalam bentuk yang umum digunakan.</p>
-<p class="muted">Bagian ini merupakan penjelasan tambahan pada halaman 66, bukan dua poin grammar utama bab.</p>
-</div>`;
-}
-}
-
-if(tab==="dialog"){
-if(currentChapter===1){
-html=`
-<div class="card"><h3>Percakapan 1 — Negara asal</h3>
-<div class="dialog"><b>아궁</b><p class="korean">안녕하세요? 아궁입니다. 동티모르 사람입니다.</p>Halo, saya Agung. Saya orang Timor Leste.</div>
-<div class="dialog"><b>마두</b><p class="korean">안녕하세요? 마두입니다.</p>Halo, saya Madhu.</div>
-<div class="dialog"><b>아궁</b><p class="korean">어느 나라 사람입니까?</p>Anda berasal dari negara mana?</div>
-<div class="dialog"><b>마두</b><p class="korean">네팔 사람입니다.</p>Saya orang Nepal.</div>
-<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다. 안녕하세요? 마두입니다. 어느 나라 사람입니까? 네팔 사람입니다.')">🔊 Dengarkan dialog</button>
-</div>
-<div class="card"><h3>Percakapan 2 — Pekerjaan</h3>
-<div class="dialog"><b>닛차난</b><p class="korean">안녕하세요? 저는 닛차난입니다. 태국 사람입니다.</p>Halo, saya Nitchanan. Saya orang Thailand.</div>
-<div class="dialog"><b>칼로</b><p class="korean">안녕하세요? 저는 칼로입니다. 필리핀 사람입니다.</p>Halo, saya Carlo. Saya orang Filipina.</div>
-<div class="dialog"><b>닛차난</b><p class="korean">칼로 씨는 학생입니까?</p>Carlo, apakah kamu pelajar?</div>
-<div class="dialog"><b>칼로</b><p class="korean">아니요. 저는 근로자입니다.</p>Bukan. Saya pekerja.</div>
-</div>
-<div class="card"><h3>Ungkapan penting</h3><div class="korean">잘 부탁드립니다.</div>Mohon bantuannya / Senang berkenalan dengan Anda.</div>`;
-}else{
-html=`
-<div class="card"><h3>Percakapan 1 — Menanyakan benda</h3>
-<div class="dialog"><b>자하라</b><p class="korean">유진 씨, 이건 뭐예요?</p>Yujin, ini apa?</div>
-<div class="dialog"><b>유진</b><p class="korean">달력이에요.</p>Ini kalender.</div>
-<div class="dialog"><b>자하라</b><p class="korean">저건 뭐예요?</p>Itu apa?</div>
-<div class="dialog"><b>유진</b><p class="korean">아, 저건 시계예요.</p>Oh, itu jam.</div>
-<button class="sound" onclick="sound('유진 씨, 이건 뭐예요? 달력이에요. 저건 뭐예요? 아, 저건 시계예요.')">🔊 Dengarkan dialog</button>
-</div>
-<div class="card"><h3>Percakapan 2 — Menanyakan kepemilikan</h3>
-<div class="dialog"><b>유수프</b><p class="korean">아궁 씨, 이건 마두 씨의 가방이에요?</p>Agung, apakah ini tas milik Madhu?</div>
-<div class="dialog"><b>아궁</b><p class="korean">아니요, 제 가방이에요.</p>Bukan, ini tas saya.</div>
-<div class="dialog"><b>유수프</b><p class="korean">이건 뭐예요?</p>Ini apa?</div>
-<div class="dialog"><b>아궁</b><p class="korean">마두 씨의 가족사진이에요.</p>Ini foto keluarga Madhu.</div>
-</div>
-<div class="card"><h3>Ungkapan penting</h3>
-<div class="korean">내일 뵙겠습니다.</div>Besok sampai bertemu lagi / Sampai jumpa besok.
-</div>`;
-}
-}
-
-if(tab==="pronunciation"){
-html=currentChapter===1?`
-<div class="card"><h3>Pelafalan ㅏ, ㅓ, ㅗ</h3>
-<p>ㅏ diucapkan dengan mulut terbuka lebar.</p>
-<p>ㅓ diucapkan dengan mulut sedikit kurang terbuka daripada ㅏ.</p>
-<p>ㅗ diucapkan dengan mulut lebih tertutup daripada ㅓ dan bibir dibulatkan ke depan.</p>
-${wordList([["아","A"],["어","Eo"],["오","O"],["아기","Bayi"],["어제","Kemarin"],["오리","Bebek"]])}
-</div>`:`
-<div class="card"><h3>Pelafalan ㅜ dan ㅡ</h3>
-<p>ㅜ diucapkan dengan bibir dibulatkan.</p>
-<p>ㅡ diucapkan dengan bibir direntangkan rata.</p>
-${wordList([["우","U"],["으","Eu"],["구름","Awan"],["그네","Ayunan"],["구두","Sepatu formal"],["그림","Gambar"]])}
-</div>`;
-}
-
-if(tab==="culture"){
-html=currentChapter===1?`
-<div class="card"><h3>한국의 인사 예절</h3><h3>Etika salam di Korea</h3>
-<p>Di Korea, cara memberi salam berbeda tergantung kepada siapa kita berbicara.</p>
-<div class="example"><b>Kepada orang lebih tua atau berkedudukan lebih tinggi</b><p>Gunakan 안녕하세요? atau 안녕하십니까? sambil menundukkan kepala atau membungkukkan badan.</p></div>
-<div class="example"><b>Kepada orang lebih muda atau teman dekat</b><p>안녕? dapat digunakan sambil mengangkat atau melambaikan tangan ringan.</p></div>
-<p>Salam tersebut dapat digunakan pagi, siang, maupun malam.</p>
-<p>Dalam situasi resmi, orang biasanya berjabat tangan. Ketika berjabat tangan dengan orang yang jauh lebih tua atau berkedudukan lebih tinggi, tangan kiri menopang lengan atau tangan kanan.</p>
-</div>`:`
-<div class="card"><h3>한국에서 알뜰하게 생필품을 구입하는 팁</h3><h3>Tips membeli kebutuhan sehari-hari dengan hemat di Korea</h3>
-<div class="example"><b>Diskon supermarket</b><p>Supermarket besar sering mengadakan promosi 1+1, 2+1, dan harga khusus akhir pekan. Informasi diskon dapat diperoleh dari brosur.</p></div>
-<div class="example"><b>Belanja online</b><p>Mal online menyediakan acara diskon dan kupon yang dapat digunakan untuk mendapatkan harga lebih murah.</p></div>
-<div class="example"><b>Platform barang bekas</b><p>Platform seperti 당근 (Danggeun/Karrot) dapat digunakan untuk membeli dan menjual barang bekas. Transaksi umumnya dilakukan langsung antara orang yang tinggal di wilayah yang sama.</p></div>
-</div>`;
-}
-
-if(tab==="reading"){
-html=currentChapter===1?`
-<div class="card"><h3>Latihan Membaca Bab 1</h3>
-<p>Bacalah informasi berikut, kemudian jawab pertanyaannya.</p>
-<div class="example"><b>외국인 등록증</b><br>성명: 휘엔<br>국가: 베트남<br>체류자격: 비전문취업(E-9)</div>
-<p>1. 휘엔 씨는 어느 나라 사람입니까?</p>
-<div id="reading1"></div>
-<p>2. 직업을 나타내는 kata yang benar adalah ...</p>
-<div id="reading2"></div>
-</div>`:`
-<div class="card"><h3>Latihan Membaca Bab 2</h3>
-<p>Bacalah teks berikut.</p>
-<div class="example">중고 거래 플랫폼을 이용하면 생필품을 싸게 구할 수 있습니다. 생활용품뿐만 아니라 가전제품, 가구도 살 수 있습니다.</div>
-<p>1. Apa yang bisa dibeli melalui platform barang bekas?</p>
-<div id="reading1"></div>
-<p>2. Apakah barang bekas selalu harus dikirim melalui paket?</p>
-<div id="reading2"></div>
-</div>`;
-}
-
-if(tab==="listening"){
-html=`
-<div class="card">
-<h3>🎧 Latihan Listening Bab ${currentChapter}</h3>
-<p class="muted">Latihan menggunakan suara sintetis browser, bukan rekaman audio asli dari buku.</p>
-<p>Tekan tombol suara, dengarkan kalimat Korea, lalu pilih jawaban.</p>
-<div class="example">
-${currentChapter===1?'<div class="korean">어느 나라 사람입니까?</div>':'<div class="korean">이건 휴대폰이에요?</div>'}
-<button class="sound" onclick="sound('${currentChapter===1?'어느 나라 사람입니까?':'이건 휴대폰이에요?'}')">🔊 Putar suara</button>
-</div>
-<div id="listeningQuestion"></div>
-</div>`;
-}
-
-if(tab==="quiz"){
-html=`<div class="card">
-<h3>📝 Kuis Bab ${currentChapter}</h3>
-<p class="muted">Pilih satu jawaban yang paling tepat. Semua soal merupakan latihan buatan berdasarkan materi bab.</p>
-<div id="quizArea"></div>
-<button class="primary" onclick="checkQuiz()">Periksa Jawaban</button>
-<div id="quizResult"></div>
-</div>`;
-}
-
-box.innerHTML=html;
-
-if(tab==="quiz")renderQuiz();
-if(tab==="reading")renderReading();
-if(tab==="listening")renderListening();
-}
-
-function renderQuiz(){
-let qs=quizzes[currentChapter];
-document.getElementById("quizArea").innerHTML=qs.map((q,i)=>`
-<div style="margin:20px 0">
-<b>${i+1}. ${q.q}</b>
-${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}">${String.fromCharCode(65+j)}. ${a}</label>`).join("")}
-</div>`).join("");
-}
-
-function checkQuiz(){
-let qs=quizzes[currentChapter],score=0,answered=0,details="";
-qs.forEach((q,i)=>{
-let selected=document.querySelector('input[name="q'+i+'"]:checked');
-if(selected){
-answered++;
-if(Number(selected.value)===q.c)score++;
-}
-});
-let result=document.getElementById("quizResult");
-if(answered<qs.length){
-result.innerHTML='<div class="result">Jawab semua soal terlebih dahulu. Terjawab '+answered+' dari '+qs.length+'.</div>';
-return;
-}
-qs.forEach((q,i)=>{
-let selected=document.querySelector('input[name="q'+i+'"]:checked');
-let correct=Number(selected.value)===q.c;
-details+=`<p><b>${i+1}. ${correct?"✓ Benar":"✗ Salah"}</b><br>${q.e}</p>`;
-});
-result.innerHTML=`<div class="result"><h3>Nilai: ${score}/${qs.length}</h3>${score===qs.length?"Hebat! Semua jawaban benar.":"Pelajari kembali pembahasan berikut."}${details}</div>`;
-}
-
-function renderReading(){
-let a=document.getElementById("reading1");
-let b=document.getElementById("reading2");
-if(currentChapter===1){
-a.innerHTML=`
-${["Nepal","Vietnam","Indonesia","Thailand"].map((x,i)=>`<label class="answer"><input type="radio" name="r1" value="${i}">${x}</label>`).join("")}`;
-b.innerHTML=`
-${["여자","농부","남자","25세"].map((x,i)=>`<label class="answer"><input type="radio" name="r2" value="${i}">${x}</label>`).join("")}`;
-}else{
-a.innerHTML=`
-${["Hanya makanan","Kebutuhan sehari-hari, elektronik dan furnitur","Hanya pakaian","Hanya kendaraan"].map((x,i)=>`<label class="answer"><input type="radio" name="r1" value="${i}">${x}</label>`).join("")}`;
-b.innerHTML=`
-${["Ya, selalu","Tidak, banyak transaksi dilakukan langsung","Tidak bisa membeli barang bekas","Hanya melalui toko resmi"].map((x,i)=>`<label class="answer"><input type="radio" name="r2" value="${i}">${x}</label>`).join("")}`;
-}
-}
-
-function renderListening(){
-let area=document.getElementById("listeningQuestion");
-let options=currentChapter===1?
-["Saya orang Nepal","Saya pekerja","Saya guru","Saya orang Thailand"]:
-["Ya, ini HP","Bukan, ini bukan HP","Ini kalender","Ini tas"];
-area.innerHTML=`
-<p>${currentChapter===1?"Apa arti jawaban yang sesuai untuk pertanyaan tentang asal negara?":"Apa jawaban yang tepat jika benda tersebut memang HP?"}</p>
-${options.map((x,i)=>`<label class="answer"><input type="radio" name="listen" value="${i}">${x}</label>`).join("")}
-<button class="primary" onclick="checkListening()">Periksa jawaban</button>
-<div id="listenResult"></div>`;
-}
-
-function checkListening(){
-let selected=document.querySelector('input[name="listen"]:checked');
-let result=document.getElementById("listenResult");
-if(!selected){result.innerHTML='<div class="result">Pilih jawaban terlebih dahulu.</div>';return;}
-let correct=Number(selected.value)===0;
-result.innerHTML='<div class="result">'+(correct?"Benar!":"Belum tepat. Coba dengarkan kembali.")+'</div>';
 }
 
 function markComplete(){
@@ -566,6 +302,333 @@ localStorage.setItem("epsCompleted",JSON.stringify(completed));
 }
 renderChapters();
 alert("Bab "+currentChapter+" berhasil ditandai selesai!");
+}
+
+function renderLesson(tab){
+let box=document.getElementById("lessonContent");
+let html="";
+
+if(tab==="overview"){
+if(currentChapter===1){
+html=`
+<div class="card"><h3>🎯 Tujuan Pembelajaran</h3>
+<p>Bertanya dan menjawab tentang negara asal dan pekerjaan seseorang.</p></div>
+<div class="card"><h3>📌 Isi Bab 1</h3>
+<p>• 나라 이름 — Nama negara.</p><p>• 직업명 — Nama pekerjaan.</p>
+<p>• 입니다, 입니까?</p><p>• 은/는.</p><p>• Salam di Korea.</p></div>`;
+}else if(currentChapter===2){
+html=`
+<div class="card"><h3>🎯 Tujuan Pembelajaran</h3>
+<p>Mengenal nama benda sehari-hari dan menggunakan kata tunjuk.</p></div>
+<div class="card"><h3>📌 Isi Bab 2</h3>
+<p>• 사무실 물건 — Perlengkapan kantor.</p><p>• 생활용품 — Kebutuhan sehari-hari.</p>
+<p>• 이에요/예요.</p><p>• 이/가 아니에요.</p><p>• 이건, 그건, 저건.</p></div>`;
+}else{
+html=`
+<div class="card"><h3>🎯 Tujuan Pembelajaran</h3>
+<p>집에 있는 물건에 대해 말할 수 있다.</p>
+<p>Mampu berbicara tentang benda-benda yang ada di rumah.</p>
+<p>사람이나 물건이 있는 장소에 대해 말할 수 있다.</p>
+<p>Mampu menjelaskan lokasi seseorang atau benda.</p></div>
+<div class="card"><h3>📌 Isi Bab 3</h3>
+<p>• 가구와 전자제품 — Furnitur dan elektronik.</p>
+<p>• 장소 — Tempat.</p>
+<p>• 이/가 있어요, 없어요.</p>
+<p>• 에 (장소).</p>
+<p>• 한국의 도시 — Kota-kota di Korea.</p></div>
+<div class="card"><h3>Contoh dari buku</h3>
+<div class="example"><div class="korean">텔레비전은 어디에 있어요?</div>Televisi ada di mana?
+<div class="korean">거실에 있어요.</div>Ada di ruang keluarga.
+<button class="sound" onclick="sound('텔레비전은 어디에 있어요? 거실에 있어요.')">🔊 Dengarkan</button></div>
+</div>`;
+}
+}
+
+if(tab==="vocab"){
+if(currentChapter===1){
+html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
+<div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>`;
+}else if(currentChapter===2){
+html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
+<div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
+}else{
+html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
+<p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
+<div class="card"><h3>📍 장소 — Tempat</h3>
+<p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
+<div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
+}
+}
+
+if(tab==="grammar"){
+if(currentChapter===1){
+html=`
+<div class="card"><h3>1. 입니다 / 입니까?</h3>
+<p>입니다 digunakan untuk menyatakan identitas. 입니까? digunakan untuk bertanya.</p>
+<div class="example"><div class="korean">저는 네팔 사람입니다.</div>Saya orang Nepal.
+<div class="korean">어느 나라 사람입니까?</div>Anda berasal dari negara mana?</div></div>
+<div class="card"><h3>2. 은 / 는</h3>
+<p>Partikel penanda topik pembicaraan.</p>
+<div class="example">받침 ada: 은<br>받침 tidak ada: 는</div></div>`;
+}else if(currentChapter===2){
+html=`
+<div class="card"><h3>1. 이에요 / 예요</h3>
+<p>Digunakan untuk menyatakan identitas atau nama benda.</p>
+<div class="example">받침 ada: 이에요<br><span class="korean">컵이에요.</span> Ini gelas.<br><br>받침 tidak ada: 예요<br><span class="korean">시계예요.</span> Ini jam.</div></div>
+<div class="card"><h3>2. 이/가 아니에요</h3>
+<p>Digunakan untuk menyatakan bukan.</p>
+<div class="example"><span class="korean">지갑이 아니에요.</span><br>Bukan dompet.<br><br><span class="korean">의사가 아니에요.</span><br>Bukan dokter.</div></div>
+<div class="card"><h3>3. Kata tunjuk</h3>
+<div class="example">이것은 → 이건<br>그것은 → 그건<br>저것은 → 저건</div></div>`;
+}else{
+html=`
+<div class="card"><h3>1. 이/가 있어요, 없어요</h3>
+<p>이/가 있어요 menunjukkan keberadaan atau kepemilikan seseorang maupun benda. 이/가 없어요 digunakan ketika sesuatu tidak ada atau tidak dimiliki.</p>
+<div class="example"><b>Jika kata benda memiliki 받침:</b><br>
+책상 → 책상이 있어요.<br>
+텔레비전 → 텔레비전이 없어요.<br><br>
+<b>Jika kata benda tidak memiliki 받침:</b><br>
+소파 → 소파가 있어요.<br>
+냉장고 → 냉장고가 없어요.</div>
+<p>Untuk bertanya tentang keberadaan, bentuknya tetap 이/가 있어요? atau 이/가 없어요?</p>
+<div class="example"><span class="korean">옷장이 있어요?</span><br>Apakah ada lemari?<br><br><span class="korean">컴퓨터가 없어요.</span><br>Tidak ada komputer.</div>
+</div>
+<div class="card"><h3>2. 에 (장소)</h3>
+<p>에 digabungkan dengan kata benda yang menunjukkan tempat untuk menjelaskan lokasi seseorang atau benda.</p>
+<div class="example"><span class="korean">왕민은 사무실에 있어요.</span><br>Wang Min berada di kantor.<br><br>
+<span class="korean">침대는 방에 있어요.</span><br>Tempat tidur berada di kamar.<br><br>
+<span class="korean">거실에 소파가 있어요.</span><br>Ada sofa di ruang keluarga.</div>
+</div>
+<div class="card"><h3>3. Tambahan: 도</h3>
+<p>도 digabungkan dengan kata benda untuk menyatakan sesuatu yang ditambahkan pada hal yang sudah disebutkan.</p>
+<div class="example"><span class="korean">방에 책상이 있어요. 의자도 있어요.</span><br>Ada meja di kamar. Ada kursi juga.</div>
+</div>`;
+}
+}
+
+if(tab==="dialog"){
+if(currentChapter===1){
+html=`
+<div class="card"><h3>Percakapan — Negara asal</h3>
+<div class="dialog"><b>아궁</b><p class="korean">안녕하세요? 아궁입니다. 동티모르 사람입니다.</p>Halo, saya Agung. Saya orang Timor Leste.</div>
+<div class="dialog"><b>마두</b><p class="korean">안녕하세요? 마두입니다.</p>Halo, saya Madhu.</div>
+<div class="dialog"><b>아궁</b><p class="korean">어느 나라 사람입니까?</p>Anda berasal dari negara mana?</div>
+<div class="dialog"><b>마두</b><p class="korean">네팔 사람입니다.</p>Saya orang Nepal.</div>
+<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다. 안녕하세요? 마두입니다. 어느 나라 사람입니까? 네팔 사람입니다.')">🔊 Dengarkan</button>
+</div>`;
+}else if(currentChapter===2){
+html=`
+<div class="card"><h3>Percakapan — Menanyakan benda</h3>
+<div class="dialog"><b>자하라</b><p class="korean">유진 씨, 이건 뭐예요?</p>Yujin, ini apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">달력이에요.</p>Ini kalender.</div>
+<div class="dialog"><b>자하라</b><p class="korean">저건 뭐예요?</p>Itu apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">아, 저건 시계예요.</p>Oh, itu jam.</div>
+</div>`;
+}else{
+html=`
+<div class="card"><h3>Percakapan 1 — Benda di rumah</h3>
+<div class="muted">Halaman 73 buku.</div>
+<div class="dialog"><b>다라</b><p class="korean">침대가 있어요?</p>Apakah ada tempat tidur?</div>
+<div class="dialog"><b>프엉</b><p class="korean">네, 침대가 있어요.</p>Ya, ada tempat tidur.</div>
+<div class="dialog"><b>다라</b><p class="korean">옷장도 있어요?</p>Apakah ada lemari juga?</div>
+<div class="dialog"><b>프엉</b><p class="korean">아니요, 옷장은 없어요. 소파가 있어요.</p>Tidak, tidak ada lemari. Ada sofa.</div>
+<button class="sound" onclick="sound('침대가 있어요? 네, 침대가 있어요. 옷장도 있어요? 아니요, 옷장은 없어요. 소파가 있어요.')">🔊 Dengarkan dialog</button>
+</div>
+<div class="card"><h3>Percakapan 2 — Lokasi seseorang</h3>
+<div class="muted">Halaman 76 buku.</div>
+<div class="dialog"><b>마두</b><p class="korean">닛차난 씨는 어디에 있어요?</p>Di mana Nitchanan?</div>
+<div class="dialog"><b>자하라</b><p class="korean">식당에 있어요.</p>Dia ada di restoran.</div>
+<div class="dialog"><b>마두</b><p class="korean">아지자 씨도 식당에 있어요?</p>Apakah Aziza juga ada di restoran?</div>
+<div class="dialog"><b>자하라</b><p class="korean">아니요, 아지자 씨는 미용실에 있어요.</p>Tidak, Aziza ada di salon.</div>
+<button class="sound" onclick="sound('닛차난 씨는 어디에 있어요? 식당에 있어요. 아지자 씨도 식당에 있어요? 아니요, 아지자 씨는 미용실에 있어요.')">🔊 Dengarkan dialog</button>
+</div>
+<div class="card"><h3>Ungkapan berguna</h3>
+<div class="korean">알겠습니다.</div>Baik, saya mengerti.
+<button class="sound" onclick="sound('알겠습니다.')">🔊 Dengarkan</button>
+</div>`;
+}
+}
+
+if(tab==="pronunciation"){
+if(currentChapter===1){
+html=`<div class="card"><h3>Pelafalan ㅏ, ㅓ, ㅗ</h3>
+${wordList([["아","A"],["어","Eo"],["오","O"],["아기","Bayi"],["어제","Kemarin"],["오리","Bebek"]])}</div>`;
+}else if(currentChapter===2){
+html=`<div class="card"><h3>Pelafalan ㅜ dan ㅡ</h3>
+${wordList([["우","U"],["으","Eu"],["구름","Awan"],["그네","Ayunan"],["구두","Sepatu formal"],["그림","Gambar"]])}</div>`;
+}else{
+html=`
+<div class="card"><h3>Pelafalan ㅚ dan ㅟ</h3>
+<p>Menurut buku, ㅚ dan ㅟ masing-masing dapat dilafalkan sebagai bunyi tunggal [ø], [y], atau sebagai diftong [we], [wi].</p>
+<div class="example"><b>Perbandingan bunyi</b><br>
+ㅚ : ㅟ<br>
+[ø] : [y]<br>
+[we] : [wi]</div>
+<h3>Contoh ㅚ</h3>
+${wordList([["외국","Luar negeri"],["외모","Penampilan"],["해외","Luar negeri"]])}
+<h3>Contoh ㅟ</h3>
+${wordList([["가위","Gunting"],["바위","Batu"]])}
+</div>`;
+}
+}
+
+if(tab==="culture"){
+if(currentChapter===1){
+html=`<div class="card"><h3>Etika salam di Korea</h3>
+<p>안녕하세요? merupakan salam sopan yang dapat digunakan dalam berbagai situasi.</p>
+<p>Dalam situasi resmi, orang biasanya membungkukkan badan saat memberi salam.</p></div>`;
+}else if(currentChapter===2){
+html=`<div class="card"><h3>Belanja kebutuhan sehari-hari</h3>
+<p>Pelajari istilah yang sering digunakan ketika membeli kebutuhan sehari-hari di Korea.</p></div>`;
+}else{
+html=`
+<div class="card"><h3>한국의 도시 — Kota-kota Korea</h3>
+<p>Buku menjelaskan pembagian kota di Korea dan ciri khas beberapa kota besar.</p>
+<div class="example"><b>서울 — Seoul</b><p>Kota terbesar di Korea dan pusat politik, ekonomi, dan budaya.</p></div>
+<div class="example"><b>세종 — Sejong</b><p>Kota administratif yang dibentuk pada tahun 2012. Banyak kementerian pemerintah berada di kota ini.</p></div>
+<div class="example"><b>인천 — Incheon</b><p>Gerbang Korea dengan Bandara Internasional Incheon dan Pelabuhan Incheon.</p></div>
+<div class="example"><b>대전 — Daejeon</b><p>Pusat transportasi dan ilmu pengetahuan.</p></div>
+<div class="example"><b>부산 — Busan</b><p>Kota terbesar kedua di Korea, memiliki pelabuhan besar dan pantai yang menarik wisatawan.</p></div>
+<div class="example"><b>울산 — Ulsan</b><p>Kota industri dengan perkembangan industri otomotif, perkapalan, dan petrokimia.</p></div>
+<div class="example"><b>대구 — Daegu</b><p>Dikenal sebagai kota industri tekstil.</p></div>
+<div class="example"><b>광주 — Gwangju</b><p>Dikenal sebagai kota budaya dan seni.</p></div>
+<p class="muted">Ringkasan berdasarkan halaman 77 buku EPS-TOPIK.</p>
+</div>`;
+}
+}
+
+if(tab==="reading"){
+if(currentChapter===3){
+html=`
+<div class="card">
+<h3>📖 Membaca — Halaman 78</h3>
+<p class="muted">Pilih jawaban yang sesuai dengan materi bacaan.</p>
+<div id="readingArea"></div>
+<button class="primary" onclick="checkReading()">Periksa Jawaban</button>
+<div id="readingResult"></div>
+</div>`;
+}else{
+html=`<div class="card"><h3>Latihan Membaca Bab ${currentChapter}</h3>
+<p>Pelajari kembali kosakata dan grammar, lalu lanjutkan ke kuis.</p></div>`;
+}
+}
+
+if(tab==="listening"){
+if(currentChapter===3){
+html=`
+<div class="card">
+<h3>🎧 Listening — Halaman 79</h3>
+<p class="muted">Audio dibuat menggunakan text-to-speech browser berdasarkan naskah listening buku. Bukan rekaman asli penerbit.</p>
+<div id="listeningArea"></div>
+<button class="primary" onclick="checkListening()">Periksa Jawaban</button>
+<div id="listeningResult"></div>
+</div>`;
+}else{
+html=`<div class="card"><h3>Listening Bab ${currentChapter}</h3><p>Gunakan fitur audio kosakata dan percakapan untuk latihan mendengarkan.</p></div>`;
+}
+}
+
+if(tab==="quiz"){
+html=`<div class="card">
+<h3>📝 Kuis Bab ${currentChapter}</h3>
+<p class="muted">Pilih satu jawaban yang paling tepat.</p>
+<div id="quizArea"></div>
+<button class="primary" onclick="checkQuiz()">Periksa Jawaban</button>
+<div id="quizResult"></div>
+</div>`;
+}
+
+if(tab!=="overview"){
+html+=`<div class="card"><button class="primary" onclick="markComplete()">✓ Tandai Bab ${currentChapter} Selesai</button></div>`;
+}
+
+box.innerHTML=html;
+
+if(tab==="quiz")renderQuiz();
+if(tab==="reading"&&currentChapter===3)renderReading3();
+if(tab==="listening"&&currentChapter===3)renderListening3();
+}
+
+function renderQuiz(){
+let qs=quizzes[currentChapter]||[];
+document.getElementById("quizArea").innerHTML=qs.map((q,i)=>`
+<div style="margin:20px 0">
+<b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}">${String.fromCharCode(65+j)}. ${a}</label>`).join("")}
+</div>`).join("");
+}
+
+function checkQuiz(){
+let qs=quizzes[currentChapter]||[],score=0,answered=0;
+let result=document.getElementById("quizResult");
+qs.forEach((q,i)=>{
+let s=document.querySelector('input[name="q'+i+'"]:checked');
+if(s){answered++;if(Number(s.value)===q.c)score++;}
+});
+if(answered<qs.length){
+result.innerHTML='<div class="result">Jawab semua soal terlebih dahulu. Terjawab '+answered+' dari '+qs.length+'.</div>';
+return;
+}
+let details="";
+qs.forEach((q,i)=>{
+let s=document.querySelector('input[name="q'+i+'"]:checked');
+let ok=Number(s.value)===q.c;
+details+=`<p><b>${i+1}. ${ok?"✓ Benar":"✗ Salah"}</b><br>${q.e}</p>`;
+});
+result.innerHTML=`<div class="result"><h3>Nilai: ${score}/${qs.length}</h3>${score===qs.length?"Hebat! Semua jawaban benar.":"Pelajari kembali pembahasan berikut."}${details}</div>`;
+}
+
+const reading3=[
+{q:"의자입니다. Gambar manakah yang sesuai?",a:["① Kursi","② Meja","③ Tempat tidur","④ Lemari"],c:0,e:"의자 berarti kursi."},
+{q:"소파 termasuk kelompok apa?",a:["Musim","Cuaca","Furnitur","Hobi"],c:2,e:"Sofa termasuk kelompok furnitur."},
+{q:"Manakah kalimat yang benar?",a:["방에 옷장가 없어요.","저는 농부이 아니에요.","다라 씨는 회사에 있어요.","유수프는 식당에 밥을 먹어요."],c:2,e:"Kalimat yang benar adalah 다라 씨는 회사에 있어요."},
+{q:"Tempat yang tepat untuk memotong rambut adalah ...",a:["커피숍","편의점","우체국","미용실"],c:3,e:"미용실 berarti salon."},
+{q:"Pernyataan yang sesuai dengan bacaan kota Korea adalah ...",a:["Incheon adalah kota terbesar kedua.","Korea memiliki enam kota khusus dan metropolitan.","Wisatawan mengunjungi Busan karena pantainya.","Seoul adalah pintu gerbang Korea."],c:2,e:"Bacaan menyatakan Busan memiliki pantai indah yang menarik wisatawan."}
+];
+
+function renderReading3(){
+document.getElementById("readingArea").innerHTML=reading3.map((q,i)=>`
+<div style="margin:20px 0"><b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="r${i}" value="${j}">${a}</label>`).join("")}
+</div>`).join("");
+}
+
+function checkReading(){
+let score=0,answered=0;
+reading3.forEach((q,i)=>{
+let s=document.querySelector('input[name="r'+i+'"]:checked');
+if(s){answered++;if(Number(s.value)===q.c)score++;}
+});
+let box=document.getElementById("readingResult");
+if(answered<5){box.innerHTML='<div class="result">Jawab semua soal terlebih dahulu.</div>';return;}
+let details="";
+reading3.forEach((q,i)=>{
+let s=document.querySelector('input[name="r'+i+'"]:checked');
+details+=`<p><b>Soal ${i+1}: ${Number(s.value)===q.c?"✓ Benar":"✗ Salah"}</b><br>${q.e}</p>`;
+});
+box.innerHTML=`<div class="result"><h3>Nilai membaca: ${score}/5</h3>${details}</div>`;
+}
+
+function renderListening3(){
+document.getElementById("listeningArea").innerHTML=listening3.map((q,i)=>`
+<div style="margin:20px 0">
+<b>${i+1}. ${q.q}</b>
+<div class="example">
+<button class="sound" onclick="sound('${q.q.replace(/'/g,"\\'")}')">🔊 Dengarkan</button>
+</div>
+${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="l${i}" value="${j}">${String.fromCharCode(65+j)}. ${a}</label>`).join("")}
+</div>`).join("");
+}
+
+function checkListening(){
+let score=0,answered=0;
+listening3.forEach((q,i)=>{
+let s=document.querySelector('input[name="l'+i+'"]:checked');
+if(s){answered++;if(Number(s.value)===q.c)score++;}
+});
+let box=document.getElementById("listeningResult");
+if(answered<5){box.innerHTML='<div class="result">Jawab semua soal terlebih dahulu.</div>';return;}
+box.innerHTML=`<div class="result"><h3>Nilai Listening: ${score}/5</h3>Jawaban benar: ${score} dari 5 soal.<p>Ulangi audio untuk meningkatkan kemampuan mendengarkan.</p></div>`;
 }
 
 renderChapters();
