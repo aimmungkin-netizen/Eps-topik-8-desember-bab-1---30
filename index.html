@@ -347,21 +347,63 @@ html=`
 }
 }
 
+
 if(tab==="vocab"){
-if(currentChapter===1){
-html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
-<div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>`;
-}else if(currentChapter===2){
-html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
-<div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
-}else{
-html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
-<p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
-<div class="card"><h3>📍 장소 — Tempat</h3>
-<p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
-<div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
+ if(currentChapter===1){
+  html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
+  <div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>`;
+ }else if(currentChapter===2){
+  html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
+  <div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
+ }else if(currentChapter===3){
+  html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
+  <p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
+  <div class="card"><h3>📍 장소 — Tempat</h3>
+  <p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
+  <div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
+ }else{
+  html=`
+  <div class="card">
+  <h3>🏃 일상 관련 동작 동사</h3>
+  <p class="muted">Kata kerja aktivitas sehari-hari · Halaman 81</p>
+  ${wordList([
+  ["일하다","Bekerja"],
+  ["공부하다","Belajar"],
+  ["운동하다","Berolahraga"],
+  ["전화하다","Menelepon"],
+  ["요리하다","Memasak"],
+  ["쇼핑하다","Berbelanja"],
+  ["쉬다","Beristirahat"],
+  ["자다","Tidur"],
+  ["가다","Pergi"],
+  ["오다","Datang"],
+  ["하다","Melakukan"]
+  ])}
+  </div>
+
+  <div class="card">
+  <h3>🍎 일상 관련 명사</h3>
+  <p class="muted">Kata benda sehari-hari · Halaman 84</p>
+  ${wordList([
+  ["밥","Nasi / makanan"],
+  ["사과","Apel"],
+  ["빵","Roti"],
+  ["과자","Makanan ringan"],
+  ["텔레비전","Televisi"],
+  ["영화","Film"],
+  ["책","Buku"],
+  ["신문","Koran"],
+  ["물","Air"],
+  ["우유","Susu"],
+  ["주스","Jus"],
+  ["커피","Kopi"],
+  ["지금","Sekarang"],
+  ["오늘","Hari ini"]
+  ])}
+  </div>`;
+ }
 }
-}
+
 
 if(tab==="grammar"){
 if(currentChapter===1){
