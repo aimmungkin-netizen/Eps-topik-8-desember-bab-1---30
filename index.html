@@ -116,14 +116,11 @@ footer{text-align:center;color:#89948c;font-size:12px;padding:25px}
 <footer>EPS-TOPIK Learning · Belajar sedikit demi sedikit, setiap hari.</footer>
 
 <script>
-
 const chapters=[
 {id:1,title:"자기소개",sub:"Self Introduction · Perkenalan Diri",objective:"Bertanya dan menjawab tentang negara asal dan pekerjaan."},
 {id:2,title:"생활용품",sub:"Daily Necessities · Kebutuhan Sehari-hari",objective:"Menyebutkan nama benda dan menggunakan kata tunjuk."},
-{id:3,title:"위치와 장소",sub:"Locations and Places · Lokasi dan Tempat",objective:"Menyebutkan benda di rumah serta menjelaskan lokasi seseorang atau benda."},
-{id:4,title:"동작과 사물",sub:"Actions and Objects · Aktivitas dan Benda",objective:"Mampu berbicara tentang kegiatan yang sedang dilakukan serta bertanya dan menjawab tentang aktivitas seseorang."}
+{id:3,title:"위치와 장소",sub:"Locations and Places · Lokasi dan Tempat",objective:"Menyebutkan benda di rumah serta menjelaskan lokasi seseorang atau benda."}
 ];
-
 
 const countries=[
 ["한국","Korea Selatan"],["네팔","Nepal"],["동티모르","Timor Leste"],
@@ -347,63 +344,21 @@ html=`
 }
 }
 
-
 if(tab==="vocab"){
- if(currentChapter===1){
-  html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
-  <div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>`;
- }else if(currentChapter===2){
-  html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
-  <div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
- }else if(currentChapter===3){
-  html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
-  <p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
-  <div class="card"><h3>📍 장소 — Tempat</h3>
-  <p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
-  <div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
- }else{
-  html=`
-  <div class="card">
-  <h3>🏃 일상 관련 동작 동사</h3>
-  <p class="muted">Kata kerja aktivitas sehari-hari · Halaman 81</p>
-  ${wordList([
-  ["일하다","Bekerja"],
-  ["공부하다","Belajar"],
-  ["운동하다","Berolahraga"],
-  ["전화하다","Menelepon"],
-  ["요리하다","Memasak"],
-  ["쇼핑하다","Berbelanja"],
-  ["쉬다","Beristirahat"],
-  ["자다","Tidur"],
-  ["가다","Pergi"],
-  ["오다","Datang"],
-  ["하다","Melakukan"]
-  ])}
-  </div>
-
-  <div class="card">
-  <h3>🍎 일상 관련 명사</h3>
-  <p class="muted">Kata benda sehari-hari · Halaman 84</p>
-  ${wordList([
-  ["밥","Nasi / makanan"],
-  ["사과","Apel"],
-  ["빵","Roti"],
-  ["과자","Makanan ringan"],
-  ["텔레비전","Televisi"],
-  ["영화","Film"],
-  ["책","Buku"],
-  ["신문","Koran"],
-  ["물","Air"],
-  ["우유","Susu"],
-  ["주스","Jus"],
-  ["커피","Kopi"],
-  ["지금","Sekarang"],
-  ["오늘","Hari ini"]
-  ])}
-  </div>`;
- }
+if(currentChapter===1){
+html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
+<div class="card"><h3>👷 직업명 — Nama Pekerjaan</h3>${wordList(jobs)}</div>`;
+}else if(currentChapter===2){
+html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
+<div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
+}else{
+html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
+<p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
+<div class="card"><h3>📍 장소 — Tempat</h3>
+<p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
+<div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
 }
-
+}
 
 if(tab==="grammar"){
 if(currentChapter===1){
@@ -425,7 +380,7 @@ html=`
 <div class="example"><span class="korean">지갑이 아니에요.</span><br>Bukan dompet.<br><br><span class="korean">의사가 아니에요.</span><br>Bukan dokter.</div></div>
 <div class="card"><h3>3. Kata tunjuk</h3>
 <div class="example">이것은 → 이건<br>그것은 → 그건<br>저것은 → 저건</div></div>`;
-}else if(currentChapter===3){
+}else{
 html=`
 <div class="card"><h3>1. 이/가 있어요, 없어요</h3>
 <p>이/가 있어요 menunjukkan keberadaan atau kepemilikan seseorang maupun benda. 이/가 없어요 digunakan ketika sesuatu tidak ada atau tidak dimiliki.</p>
@@ -450,81 +405,7 @@ html=`
 </div>`;
 }
 }
-}else if(currentChapter===4){
-html=`
-<div class="card">
-<h3>1. -아요 / -어요</h3>
 
-<p>Akhiran -아요 / -어요 digunakan pada kata kerja dan kata sifat untuk mengakhiri kalimat dengan sopan dalam situasi informal.</p>
-
-<h4>Aturan penggunaan</h4>
-
-<div class="example">
-<b>1. Vokal ㅏ atau ㅗ → -아요</b>
-<p>자다 → 자요 (Tidur)</p>
-<p>보다 → 봐요 (Melihat)</p>
-<br>
-<b>2. Vokal selain ㅏ dan ㅗ → -어요</b>
-<p>쉬다 → 쉬어요 (Beristirahat)</p>
-<p>먹다 → 먹어요 (Makan)</p>
-<br>
-<b>3. Kata kerja -하다 → -해요</b>
-<p>공부하다 → 공부해요 (Belajar)</p>
-<p>운동하다 → 운동해요 (Berolahraga)</p>
-</div>
-
-<h4>Contoh kalimat</h4>
-<div class="example">
-<div class="korean">칼로 씨는 자요.</div>
-<p>Kalo sedang tidur.</p>
-<div class="korean">프엉 씨는 쉬어요.</div>
-<p>Phuong sedang beristirahat.</p>
-<div class="korean">유수프 씨는 공부해요.</div>
-<p>Yusuf sedang belajar.</p>
-</div>
-</div>
-
-<div class="card">
-<h3>2. 을 / 를</h3>
-
-<p>을 / 를 adalah partikel yang digunakan untuk menandai objek dalam kalimat.</p>
-
-<h4>Aturan penggunaan</h4>
-<div class="example">
-<b>Jika kata benda memiliki 받침 (konsonan akhir) → 을</b>
-<p>밥 → 밥을</p>
-<p>책 → 책을</p>
-<br>
-<b>Jika kata benda tidak memiliki 받침 → 를</b>
-<p>사과 → 사과를</p>
-<p>영화 → 영화를</p>
-</div>
-
-<h4>Contoh kalimat</h4>
-<div class="example">
-<div class="korean">왕민 씨는 밥을 먹어요.</div>
-<p>Wangmin makan nasi.</p>
-<div class="korean">자야 씨는 지금 책을 읽어요.</div>
-<p>Jaya sedang membaca buku.</p>
-<div class="korean">민민아웅 씨는 오늘 영화를 봐요.</div>
-<p>Min Min Aung menonton film hari ini.</p>
-</div>
-</div>
-
-<div class="card">
-<h3>3. Tambahan: Kata kerja -하다</h3>
-<p>Kata kerja yang menggunakan -하다 dapat diubah menjadi bentuk kata benda + 을/를 하다 tanpa mengubah makna.</p>
-<div class="example">
-<p>운동해요 → 운동을 해요.</p>
-<p>Berolahraga.</p>
-<p>전화해요 → 전화를 해요.</p>
-<p>Menelepon.</p>
-</div>
-</div>
-`;
-}
-}
- 
 if(tab==="dialog"){
 if(currentChapter===1){
 html=`
