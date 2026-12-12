@@ -518,6 +518,7 @@ Gunakan 를.<br>
 }
 
 
+
 if(tab==="dialog"){
 if(currentChapter===1){
 html=`
@@ -536,7 +537,7 @@ html=`
 <div class="dialog"><b>자하라</b><p class="korean">저건 뭐예요?</p>Itu apa?</div>
 <div class="dialog"><b>유진</b><p class="korean">아, 저건 시계예요.</p>Oh, itu jam.</div>
 </div>`;
-}else{
+}else if(currentChapter===3){
 html=`
 <div class="card"><h3>Percakapan 1 — Benda di rumah</h3>
 <div class="muted">Halaman 73 buku.</div>
@@ -558,8 +559,53 @@ html=`
 <div class="korean">알겠습니다.</div>Baik, saya mengerti.
 <button class="sound" onclick="sound('알겠습니다.')">🔊 Dengarkan</button>
 </div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card">
+<h3>Percakapan — Kegiatan sehari-hari</h3>
+<div class="muted">Halaman 83 buku EPS-TOPIK.</div>
+
+<div class="dialog">
+<b>진수</b>
+<p class="korean">다라 씨는 뭐 해요?</p>
+Dara sedang apa?
+</div>
+
+<div class="dialog">
+<b>프엉</b>
+<p class="korean">다라 씨는 요리해요.</p>
+Dara sedang memasak.
+</div>
+
+<div class="dialog">
+<b>진수</b>
+<p class="korean">닛차난 씨도 요리해요?</p>
+Apakah Nitchanan juga memasak?
+</div>
+
+<div class="dialog">
+<b>프엉</b>
+<p class="korean">아니요, 닛차난 씨는 운동해요.</p>
+Tidak, Nitchanan sedang berolahraga.
+</div>
+
+<button class="sound" onclick="sound('다라 씨는 뭐 해요? 다라 씨는 요리해요. 닛차난 씨도 요리해요? 아니요, 닛차난 씨는 운동해요.')">🔊 Dengarkan dialog</button>
+</div>
+
+<div class="card">
+<h3>Ungkapan penting</h3>
+<div class="example">
+<span class="korean">뭐 해요?</span><br>
+Sedang apa?<br><br>
+<span class="korean">요리해요.</span><br>
+Sedang memasak.<br><br>
+<span class="korean">운동해요.</span><br>
+Sedang berolahraga.
+</div>
+</div>`;
 }
 }
+
 
 if(tab==="pronunciation"){
 if(currentChapter===1){
