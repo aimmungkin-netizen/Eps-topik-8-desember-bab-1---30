@@ -344,6 +344,7 @@ html=`
 }
 }
 
+
 if(tab==="vocab"){
 if(currentChapter===1){
 html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(countries)}</div>
@@ -351,14 +352,54 @@ html=`<div class="card"><h3>🌏 나라 이름 — Nama Negara</h3>${wordList(co
 }else if(currentChapter===2){
 html=`<div class="card"><h3>🏢 사무실 물건 — Perlengkapan Kantor</h3>${wordList(office)}</div>
 <div class="card"><h3>🏠 생활용품 — Kebutuhan Sehari-hari</h3>${wordList(daily)}</div>`;
-}else{
+}else if(currentChapter===3){
 html=`<div class="card"><h3>🏠 가구와 전자제품 — Furnitur dan Elektronik</h3>
 <p class="muted">Halaman 71 buku EPS-TOPIK.</p>${wordList(furniture)}</div>
 <div class="card"><h3>📍 장소 — Tempat</h3>
 <p class="muted">Halaman 74 buku EPS-TOPIK.</p>${wordList(places)}</div>
 <div class="card"><h3>Kata keterangan tempat dan tambahan</h3>${wordList(pointing)}</div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card">
+<h3>🏃 일상 관련 동작 동사 — Kata Kerja Sehari-hari</h3>
+<p class="muted">Halaman 81 buku EPS-TOPIK.</p>
+${wordList([
+["일하다","Bekerja"],
+["공부하다","Belajar"],
+["운동하다","Berolahraga"],
+["전화하다","Menelepon"],
+["요리하다","Memasak"],
+["쇼핑하다","Berbelanja"],
+["쉬다","Beristirahat"],
+["자다","Tidur"],
+["가다","Pergi"],
+["오다","Datang"],
+["하다","Melakukan"]
+])}
+</div>
+<div class="card">
+<h3>🍎 사물과 음식 — Benda dan Makanan</h3>
+<p class="muted">Halaman 84 buku EPS-TOPIK.</p>
+${wordList([
+["밥","Nasi"],
+["사과","Apel"],
+["빵","Roti"],
+["과자","Camilan"],
+["텔레비전","Televisi"],
+["영화","Film"],
+["책","Buku"],
+["신문","Koran"],
+["물","Air"],
+["우유","Susu"],
+["주스","Jus"],
+["커피","Kopi"],
+["지금","Sekarang"],
+["오늘","Hari ini"]
+])}
+</div>`;
 }
 }
+
 
 if(tab==="grammar"){
 if(currentChapter===1){
