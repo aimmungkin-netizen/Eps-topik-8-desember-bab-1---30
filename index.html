@@ -401,6 +401,7 @@ ${wordList([
 }
 
 
+
 if(tab==="grammar"){
 if(currentChapter===1){
 html=`
@@ -421,7 +422,7 @@ html=`
 <div class="example"><span class="korean">지갑이 아니에요.</span><br>Bukan dompet.<br><br><span class="korean">의사가 아니에요.</span><br>Bukan dokter.</div></div>
 <div class="card"><h3>3. Kata tunjuk</h3>
 <div class="example">이것은 → 이건<br>그것은 → 그건<br>저것은 → 저건</div></div>`;
-}else{
+}else if(currentChapter===3){
 html=`
 <div class="card"><h3>1. 이/가 있어요, 없어요</h3>
 <p>이/가 있어요 menunjukkan keberadaan atau kepemilikan seseorang maupun benda. 이/가 없어요 digunakan ketika sesuatu tidak ada atau tidak dimiliki.</p>
@@ -444,8 +445,78 @@ html=`
 <p>도 digabungkan dengan kata benda untuk menyatakan sesuatu yang ditambahkan pada hal yang sudah disebutkan.</p>
 <div class="example"><span class="korean">방에 책상이 있어요. 의자도 있어요.</span><br>Ada meja di kamar. Ada kursi juga.</div>
 </div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card">
+<h3>1. -아요 / -어요</h3>
+<p>Akhiran -아요 dan -어요 digunakan pada kata kerja atau kata sifat untuk membuat kalimat sopan dalam percakapan sehari-hari.</p>
+<p><b>Cara penggunaan:</b></p>
+<div class="example">
+<b>1. Jika vokal terakhir ㅏ atau ㅗ:</b><br>
+Gunakan -아요.<br><br>
+<span class="korean">가다 → 가요</span><br>Pergi.<br>
+<span class="korean">오다 → 와요</span><br>Datang.<br><br>
+<b>2. Jika vokal terakhir selain ㅏ atau ㅗ:</b><br>
+Gunakan -어요.<br><br>
+<span class="korean">쉬다 → 쉬어요</span><br>Beristirahat.<br>
+<span class="korean">먹다 → 먹어요</span><br>Makan.<br><br>
+<b>3. Kata kerja 하다:</b><br>
+하다 berubah menjadi 해요.<br><br>
+<span class="korean">공부하다 → 공부해요</span><br>Belajar.<br>
+<span class="korean">운동하다 → 운동해요</span><br>Berolahraga.
+</div>
+<p><b>Contoh kalimat:</b></p>
+<div class="example">
+<span class="korean">칼로 씨는 자요.</span><br>Kaloro tidur.<br><br>
+<span class="korean">프엉 씨는 쉬어요.</span><br>Phuong beristirahat.<br><br>
+<span class="korean">유수프 씨는 공부해요.</span><br>Yusuf belajar.
+</div>
+</div>
+
+<div class="card">
+<h3>2. Perubahan dan Penggabungan Akhiran</h3>
+<p>Ketika kata kerja berakhir dengan vokal, vokal tersebut dapat bergabung dengan -아요 atau -어요 sehingga bentuknya menjadi lebih singkat.</p>
+<div class="example">
+ㅏ + ㅏ → ㅏ<br>
+ㅓ + ㅓ → ㅓ<br>
+ㅗ + ㅏ → ㅘ<br>
+ㅜ + ㅓ → ㅝ<br>
+ㅣ + ㅓ → ㅕ<br><br>
+<span class="korean">자다 → 자요</span><br>Tidur.<br>
+<span class="korean">마시다 → 마셔요</span><br>Minum.
+</div>
+</div>
+
+<div class="card">
+<h3>3. 을 / 를</h3>
+<p>을 dan 를 ditempelkan pada kata benda untuk menunjukkan objek atau sasaran dari suatu tindakan.</p>
+<div class="example">
+<b>Jika kata benda memiliki 받침:</b><br>
+Gunakan 을.<br>
+<span class="korean">밥 → 밥을 먹어요.</span><br>Saya makan nasi.<br><br>
+<b>Jika kata benda tidak memiliki 받침:</b><br>
+Gunakan 를.<br>
+<span class="korean">사과 → 사과를 먹어요.</span><br>Saya makan apel.
+</div>
+<p><b>Contoh kalimat:</b></p>
+<div class="example">
+<span class="korean">왕민 씨는 밥을 먹어요.</span><br>Wang Min makan nasi.<br><br>
+<span class="korean">자야 씨는 지금 책을 읽어요.</span><br>Jaya sedang membaca buku sekarang.<br><br>
+<span class="korean">민민아웅 씨는 오늘 영화를 봐요.</span><br>Min Min Aung menonton film hari ini.
+</div>
+</div>
+
+<div class="card">
+<h3>4. Kata Kerja 하다 + 을 / 를</h3>
+<p>Kata kerja yang berakhiran 하다 juga dapat diubah menjadi kata benda + 을/를 하다. Maknanya tetap sama.</p>
+<div class="example">
+<span class="korean">운동해요.</span> → <span class="korean">운동을 해요.</span><br>Berolahraga.<br><br>
+<span class="korean">전화해요.</span> → <span class="korean">전화를 해요.</span><br>Menelepon.
+</div>
+</div>`;
 }
 }
+
 
 if(tab==="dialog"){
 if(currentChapter===1){
