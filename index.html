@@ -607,6 +607,7 @@ Sedang berolahraga.
 }
 
 
+
 if(tab==="pronunciation"){
 if(currentChapter===1){
 html=`<div class="card"><h3>Pelafalan ㅏ, ㅓ, ㅗ</h3>
@@ -614,7 +615,7 @@ ${wordList([["아","A"],["어","Eo"],["오","O"],["아기","Bayi"],["어제","Ke
 }else if(currentChapter===2){
 html=`<div class="card"><h3>Pelafalan ㅜ dan ㅡ</h3>
 ${wordList([["우","U"],["으","Eu"],["구름","Awan"],["그네","Ayunan"],["구두","Sepatu formal"],["그림","Gambar"]])}</div>`;
-}else{
+}else if(currentChapter===3){
 html=`
 <div class="card"><h3>Pelafalan ㅚ dan ㅟ</h3>
 <p>Menurut buku, ㅚ dan ㅟ masing-masing dapat dilafalkan sebagai bunyi tunggal [ø], [y], atau sebagai diftong [we], [wi].</p>
@@ -627,8 +628,39 @@ ${wordList([["외국","Luar negeri"],["외모","Penampilan"],["해외","Luar neg
 <h3>Contoh ㅟ</h3>
 ${wordList([["가위","Gunting"],["바위","Batu"]])}
 </div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card">
+<h3>Pelafalan ㅢ</h3>
+<p>Huruf vokal ㅢ memiliki pelafalan yang berbeda tergantung posisinya dalam kata.</p>
+
+<div class="example">
+<b>1. ㅢ di awal suku kata</b>
+<p class="korean">의자 · 의미 · 의지</p>
+Dibaca dengan bunyi [의].
+</div>
+
+<div class="example">
+<b>2. ㅢ setelah konsonan</b>
+<p class="korean">희망 · 흰색 · 띄어쓰기</p>
+Dapat dilafalkan dengan bunyi [이].
+</div>
+</div>
+
+<div class="card">
+<h3>Contoh kosakata</h3>
+${wordList([
+["의자","Kursi"],
+["의미","Arti atau makna"],
+["의지","Kemauan"],
+["희망","Harapan"],
+["흰색","Warna putih"],
+["띄어쓰기","Penulisan spasi"]
+])}
+</div>`;
 }
 }
+
 
 if(tab==="culture"){
 if(currentChapter===1){
