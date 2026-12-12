@@ -685,14 +685,74 @@ Apakah Nitchanan juga memasak?
 </div>
 
 <div class="dialog">
+
+if(tab==="dialog"){
+if(currentChapter===1){
+html=`
+<div class="card"><h3>Percakapan — Negara asal</h3>
+<div class="dialog"><b>아궁</b><p class="korean">안녕하세요? 아궁입니다. 동티모르 사람입니다.</p>Halo, saya Agung. Saya orang Timor Leste.</div>
+<div class="dialog"><b>마두</b><p class="korean">안녕하세요? 마두입니다.</p>Halo, saya Madhu.</div>
+<div class="dialog"><b>아궁</b><p class="korean">어느 나라 사람입니까?</p>Anda berasal dari negara mana?</div>
+<div class="dialog"><b>마두</b><p class="korean">네팔 사람입니다.</p>Saya orang Nepal.</div>
+<button class="sound" onclick="sound('안녕하세요? 아궁입니다. 동티모르 사람입니다. 안녕하세요? 마두입니다. 어느 나라 사람입니까? 네팔 사람입니다.')">🔊 Dengarkan</button>
+</div>`;
+}else if(currentChapter===2){
+html=`
+<div class="card"><h3>Percakapan — Menanyakan benda</h3>
+<div class="dialog"><b>자하라</b><p class="korean">유진 씨, 이건 뭐예요?</p>Yujin, ini apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">달력이에요.</p>Ini kalender.</div>
+<div class="dialog"><b>자하라</b><p class="korean">저건 뭐예요?</p>Itu apa?</div>
+<div class="dialog"><b>유진</b><p class="korean">아, 저건 시계예요.</p>Oh, itu jam.</div>
+</div>`;
+}else if(currentChapter===3){
+html=`
+<div class="card"><h3>Percakapan 1 — Benda di rumah</h3>
+<div class="muted">Halaman 73 buku.</div>
+<div class="dialog"><b>다라</b><p class="korean">침대가 있어요?</p>Apakah ada tempat tidur?</div>
+<div class="dialog"><b>프엉</b><p class="korean">네, 침대가 있어요.</p>Ya, ada tempat tidur.</div>
+<div class="dialog"><b>다라</b><p class="korean">옷장도 있어요?</p>Apakah ada lemari juga?</div>
+<div class="dialog"><b>프엉</b><p class="korean">아니요, 옷장은 없어요. 소파가 있어요.</p>Tidak, tidak ada lemari. Ada sofa.</div>
+<button class="sound" onclick="sound('침대가 있어요? 네, 침대가 있어요. 옷장도 있어요? 아니요, 옷장은 없어요. 소파가 있어요.')">🔊 Dengarkan dialog</button>
+</div>
+<div class="card"><h3>Percakapan 2 — Lokasi seseorang</h3>
+<div class="muted">Halaman 76 buku.</div>
+<div class="dialog"><b>마두</b><p class="korean">닛차난 씨는 어디에 있어요?</p>Di mana Nitchanan?</div>
+<div class="dialog"><b>자하라</b><p class="korean">식당에 있어요.</p>Dia ada di restoran.</div>
+<div class="dialog"><b>마두</b><p class="korean">아지자 씨도 식당에 있어요?</p>Apakah Aziza juga ada di restoran?</div>
+<div class="dialog"><b>자하라</b><p class="korean">아니요, 아지자 씨는 미용실에 있어요.</p>Tidak, Aziza ada di salon.</div>
+<button class="sound" onclick="sound('닛차난 씨는 어디에 있어요? 식당에 있어요. 아지자 씨도 식당에 있어요? 아니요, 아지자 씨는 미용실에 있어요.')">🔊 Dengarkan dialog</button>
+</div>
+<div class="card"><h3>Ungkapan berguna</h3>
+<div class="korean">알겠습니다.</div>Baik, saya mengerti.
+<button class="sound" onclick="sound('알겠습니다.')">🔊 Dengarkan</button>
+</div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card">
+<h3>Percakapan — Kegiatan sehari-hari</h3>
+<div class="muted">Halaman 83 buku EPS-TOPIK.</div>
+<div class="dialog">
+<b>진수</b>
+<p class="korean">다라 씨는 뭐 해요?</p>
+Dara sedang apa?
+</div>
+<div class="dialog">
+<b>프엉</b>
+<p class="korean">다라 씨는 요리해요.</p>
+Dara sedang memasak.
+</div>
+<div class="dialog">
+<b>진수</b>
+<p class="korean">닛차난 씨도 요리해요?</p>
+Apakah Nitchanan juga memasak?
+</div>
+<div class="dialog">
 <b>프엉</b>
 <p class="korean">아니요, 닛차난 씨는 운동해요.</p>
 Tidak, Nitchanan sedang berolahraga.
 </div>
-
 <button class="sound" onclick="sound('다라 씨는 뭐 해요? 다라 씨는 요리해요. 닛차난 씨도 요리해요? 아니요, 닛차난 씨는 운동해요.')">🔊 Dengarkan dialog</button>
 </div>
-
 <div class="card">
 <h3>Ungkapan penting</h3>
 <div class="example">
@@ -704,9 +764,72 @@ Sedang memasak.<br><br>
 Sedang berolahraga.
 </div>
 </div>`;
-}
-}
+}else if(currentChapter===5){
+html=`
+<div class="card">
+<h3>Percakapan 1 — Kegiatan akhir pekan</h3>
+<div class="muted">Halaman 93 buku EPS-TOPIK.</div>
+<div class="dialog">
+<b>칼로</b>
+<p class="korean">푸캄 씨, 주말에 뭐 해요?</p>
+Phukham, apa yang kamu lakukan pada akhir pekan?
+</div>
+<div class="dialog">
+<b>푸캄</b>
+<p class="korean">토요일에 한국어를 공부해요. 일요일에 운동해요.</p>
+Pada hari Sabtu saya belajar bahasa Korea. Pada hari Minggu saya berolahraga.
+</div>
+<div class="dialog">
+<b>칼로</b>
+<p class="korean">오늘은 뭐 해요?</p>
+Apa yang kamu lakukan hari ini?
+</div>
+<div class="dialog">
+<b>푸캄</b>
+<p class="korean">오늘은 영화를 봐요.</p>
+Hari ini saya menonton film.
+</div>
+<button class="sound" onclick="sound('푸캄 씨, 주말에 뭐 해요? 토요일에 한국어를 공부해요. 일요일에 운동해요. 오늘은 뭐 해요? 오늘은 영화를 봐요.')">🔊 Dengarkan dialog</button>
+</div>
 
+<div class="card">
+<h3>Percakapan 2 — Ulang tahun</h3>
+<div class="muted">Halaman 96 buku EPS-TOPIK.</div>
+<div class="dialog">
+<b>프엉</b>
+<p class="korean">생일이 언제예요?</p>
+Kapan ulang tahunmu?
+</div>
+<div class="dialog">
+<b>다라</b>
+<p class="korean">5월 20일이에요.</p>
+Tanggal 20 Mei.
+</div>
+<div class="dialog">
+<b>프엉</b>
+<p class="korean">생일에 뭐 했어요?</p>
+Apa yang kamu lakukan pada hari ulang tahunmu?
+</div>
+<div class="dialog">
+<b>다라</b>
+<p class="korean">친구가 기숙사에 왔어요. 케이크를 먹었어요.</p>
+Teman saya datang ke asrama. Kami makan kue.
+</div>
+<button class="sound" onclick="sound('생일이 언제예요? 5월 20일이에요. 생일에 뭐 했어요? 친구가 기숙사에 왔어요. 케이크를 먹었어요.')">🔊 Dengarkan dialog</button>
+</div>
+
+<div class="card">
+<h3>Ungkapan berguna</h3>
+<div class="example">
+<span class="korean">뭐 드시겠어요?</span><br>
+Anda ingin makan apa?<br><br>
+<span class="korean">비빔밥 주세요.</span><br>
+Tolong beri saya bibimbap.
+</div>
+<button class="sound" onclick="sound('뭐 드시겠어요? 비빔밥 주세요.')">🔊 Dengarkan</button>
+</div>`;
+}
+}
 
 
 if(tab==="pronunciation"){
