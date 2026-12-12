@@ -662,6 +662,7 @@ ${wordList([
 }
 
 
+
 if(tab==="culture"){
 if(currentChapter===1){
 html=`<div class="card"><h3>Etika salam di Korea</h3>
@@ -670,7 +671,7 @@ html=`<div class="card"><h3>Etika salam di Korea</h3>
 }else if(currentChapter===2){
 html=`<div class="card"><h3>Belanja kebutuhan sehari-hari</h3>
 <p>Pelajari istilah yang sering digunakan ketika membeli kebutuhan sehari-hari di Korea.</p></div>`;
-}else{
+}else if(currentChapter===3){
 html=`
 <div class="card"><h3>한국의 도시 — Kota-kota Korea</h3>
 <p>Buku menjelaskan pembagian kota di Korea dan ciri khas beberapa kota besar.</p>
@@ -684,8 +685,22 @@ html=`
 <div class="example"><b>광주 — Gwangju</b><p>Dikenal sebagai kota budaya dan seni.</p></div>
 <p class="muted">Ringkasan berdasarkan halaman 77 buku EPS-TOPIK.</p>
 </div>`;
+}else if(currentChapter===4){
+html=`
+<div class="card"><h3>한국의 좌식 문화 — Budaya Duduk di Lantai Korea</h3>
+<p>Di Korea, masyarakat memiliki kebiasaan duduk di lantai ketika makan, beristirahat, atau berkumpul bersama keluarga dan teman dekat.</p>
+<div class="example"><b>신발을 벗어요 — Melepas sepatu</b>
+<p>Ketika masuk rumah, orang Korea biasanya melepas sepatu. Beberapa restoran juga menyediakan tempat duduk di lantai.</p></div>
+<div class="example"><b>온돌 — Ondol</b>
+<p>Ondol adalah sistem pemanas lantai tradisional Korea. Sistem ini membuat lantai terasa hangat, terutama saat musim dingin.</p></div>
+<div class="example"><b>현대의 온돌 — Ondol modern</b>
+<p>Di apartemen modern, air panas dialirkan melalui pipa di bawah lantai untuk menghangatkan ruangan.</p></div>
+<p>Walaupun banyak anak muda menggunakan sofa dan kursi di luar rumah, mereka masih sering duduk di lantai yang hangat ketika berada di rumah, misalnya saat menonton televisi atau beristirahat.</p>
+<p class="muted">Materi berdasarkan bagian budaya halaman 87 buku EPS-TOPIK.</p>
+</div>`;
 }
 }
+
 
 if(tab==="reading"){
 if(currentChapter===3){
